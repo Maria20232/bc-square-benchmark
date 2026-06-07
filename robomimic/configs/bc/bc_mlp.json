@@ -1,0 +1,35 @@
+{
+    "algo": {
+        "name": "bc",
+        "train_batch_size": 64,
+        "eval_batch_size": 64,
+        "num_data_workers": 0
+    },
+    "experiment": {
+        "name": "bc_mlp",
+        "validate": true,
+        "save": {
+            "enabled": true,
+            "every_n_epochs": 50,
+            "epochs": [50, 500]
+        }
+    },
+    "train": {
+        "epochs": 500,
+        "learning_rate": 1e-4,
+        "seed": 42
+    },
+    "model": {
+        "policy": {
+            "name": "GaussianMLPPolicy",
+            "obs_shapes": {
+                "obs": [19]
+            },
+            "ac_dim": 7,
+            "network": {
+                "layer_dims": [1024, 1024],
+                "output_activation": null
+            }
+        }
+    }
+}

@@ -1,0 +1,1484 @@
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['object', 'robot0_gripper_qpos', 'robot0_eef_pos', 'robot0_eef_quat']
+using obs modality: rgb with keys: []
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+
+============= Loaded Environment Metadata =============
+obs key object with shape (10,)
+obs key robot0_eef_pos with shape (3,)
+obs key robot0_eef_quat with shape (4,)
+obs key robot0_gripper_qpos with shape (2,)
+[1m[33m[robosuite WARNING] [0mNo private macro file found! (macros.py:57)
+[1m[33m[robosuite WARNING] [0mIt is recommended to use a private macro file (macros.py:58)
+[1m[33m[robosuite WARNING] [0mTo setup, run: python /home/maria/.local/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:59)
+[1m[33m[robosuite WARNING] [0mCould not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[1m[33m[robosuite WARNING] [0mCould not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+Created environment with name Lift
+Action size is 7
+[33mROBOMIMIC WARNING(
+    Dataset and installed environment version mismatch!
+    Dataset environment version: 1.5.1
+    Installed environment version: 1.5.2
+)[0m
+Lift
+{
+    "camera_depths": false,
+    "camera_heights": 84,
+    "camera_widths": 84,
+    "control_freq": 20,
+    "controller_configs": {
+        "body_parts": {
+            "right": {
+                "control_delta": true,
+                "damping": 1,
+                "damping_limits": [
+                    0,
+                    10
+                ],
+                "gripper": {
+                    "type": "GRIP"
+                },
+                "impedance_mode": "fixed",
+                "input_max": 1,
+                "input_min": -1,
+                "input_ref_frame": "world",
+                "interpolation": null,
+                "kp": 150,
+                "kp_limits": [
+                    0,
+                    300
+                ],
+                "orientation_limits": null,
+                "output_max": [
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "output_min": [
+                    -0.05,
+                    -0.05,
+                    -0.05,
+                    -0.5,
+                    -0.5,
+                    -0.5
+                ],
+                "position_limits": null,
+                "ramp_ratio": 0.2,
+                "type": "OSC_POSE",
+                "uncouple_pos_ori": true
+            }
+        },
+        "type": "BASIC"
+    },
+    "has_offscreen_renderer": true,
+    "has_renderer": false,
+    "ignore_done": true,
+    "lite_physics": false,
+    "reward_shaping": false,
+    "robots": [
+        "Panda"
+    ],
+    "use_camera_obs": false,
+    "use_object_obs": true
+}
+
+SequenceDataset: loading dataset into memory...
+  0%|          | 0/200 [00:00<?, ?it/s] 12%|#2        | 24/200 [00:00<00:00, 236.87it/s] 26%|##6       | 52/200 [00:00<00:00, 260.78it/s] 40%|###9      | 79/200 [00:00<00:00, 250.55it/s] 55%|#####5    | 110/200 [00:00<00:00, 271.19it/s] 72%|#######2  | 145/200 [00:00<00:00, 298.44it/s] 90%|########9 | 179/200 [00:00<00:00, 309.98it/s]100%|##########| 200/200 [00:00<00:00, 296.87it/s]
+SequenceDataset: caching get_item calls...
+  0%|          | 0/9666 [00:00<?, ?it/s]SequenceDataset: computing action statistics...
+
+  0%|          | 0/199 [00:00<?, ?it/s][A100%|##########| 199/199 [00:00<00:00, 2966.66it/s]
+  3%|3         | 303/9666 [00:00<00:03, 3029.43it/s] 15%|#4        | 1415/9666 [00:00<00:01, 7786.14it/s] 24%|##3       | 2304/9666 [00:00<00:00, 8288.21it/s] 33%|###3      | 3207/9666 [00:00<00:00, 8578.10it/s] 42%|####2     | 4093/9666 [00:00<00:00, 8649.70it/s] 53%|#####3    | 5164/9666 [00:00<00:00, 9346.06it/s] 68%|######7   | 6544/9666 [00:00<00:00, 10792.94it/s] 79%|#######9  | 7676/9666 [00:00<00:00, 10958.38it/s] 91%|######### | 8772/9666 [00:00<00:00, 10129.35it/s]100%|##########| 9666/9666 [00:01<00:00, 9404.19it/s] 
+
+============= Training Dataset =============
+SequenceDataset (
+	path=/home/maria/bc_data/lift/ph/low_dim_v15.hdf5
+	obs_keys=('object', 'robot0_eef_pos', 'robot0_eef_quat', 'robot0_gripper_qpos')
+	seq_length=1
+	filter_key=none
+	frame_stack=1
+	pad_seq_length=True
+	pad_frame_stack=True
+	goal_mode=none
+	cache_mode=all
+	num_demos=200
+	num_sequences=9666
+)
+
+
+============= Model Summary =============
+ObservationKeyToModalityDict: action not found, adding action to mapping with assumed low_dim modality!
+BC (
+  ModuleDict(
+    (policy): ActorNetwork(
+        action_dim=7
+
+        encoder=ObservationGroupEncoder(
+            group=obs
+            ObservationEncoder(
+                Key(
+                    name=object
+                    shape=[10]
+                    modality=low_dim
+                    randomizer=ModuleList(
+                      (0): None
+                    )
+                    net=None
+                    sharing_from=None
+                )
+                Key(
+                    name=robot0_eef_pos
+                    shape=[3]
+                    modality=low_dim
+                    randomizer=ModuleList(
+                      (0): None
+                    )
+                    net=None
+                    sharing_from=None
+                )
+                Key(
+                    name=robot0_eef_quat
+                    shape=[4]
+                    modality=low_dim
+                    randomizer=ModuleList(
+                      (0): None
+                    )
+                    net=None
+                    sharing_from=None
+                )
+                Key(
+                    name=robot0_gripper_qpos
+                    shape=[2]
+                    modality=low_dim
+                    randomizer=ModuleList(
+                      (0): None
+                    )
+                    net=None
+                    sharing_from=None
+                )
+                output_shape=[19]
+            )
+        )
+
+        mlp=MLP(
+            input_dim=19
+            output_dim=1024
+            layer_dims=[1024]
+            layer_func=Linear
+            dropout=None
+            act=ReLU
+            output_act=ReLU
+        )
+
+        decoder=ObservationDecoder(
+            Key(
+                name=action
+                shape=(7,)
+                modality=low_dim
+                net=(Linear(in_features=1024, out_features=7, bias=True))
+            )
+        )
+    )
+  )
+)
+
+**************************************************
+Warnings generated by robomimic have been duplicated here (from above) for convenience. Please check them carefully.
+[33mROBOMIMIC WARNING(
+    No private macro file found!
+    It is recommended to use a private macro file
+    To setup, run: python /home/maria/robomimic/robomimic/scripts/setup_macros.py
+)[0m
+[33mROBOMIMIC WARNING(
+    Dataset and installed environment version mismatch!
+    Dataset environment version: 1.5.1
+    Installed environment version: 1.5.2
+)[0m
+**************************************************
+
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|1         | 1/100 [00:00<00:16,  6.01it/s]  5%|5         | 5/100 [00:00<00:04, 20.06it/s]  9%|9         | 9/100 [00:00<00:03, 26.50it/s] 13%|#3        | 13/100 [00:00<00:02, 30.00it/s] 17%|#7        | 17/100 [00:00<00:02, 32.53it/s] 21%|##1       | 21/100 [00:00<00:02, 32.84it/s] 25%|##5       | 25/100 [00:00<00:02, 33.69it/s] 29%|##9       | 29/100 [00:00<00:02, 33.37it/s] 33%|###3      | 33/100 [00:01<00:01, 34.18it/s] 37%|###7      | 37/100 [00:01<00:01, 34.80it/s] 42%|####2     | 42/100 [00:01<00:01, 37.28it/s] 46%|####6     | 46/100 [00:01<00:01, 37.97it/s] 50%|#####     | 50/100 [00:01<00:01, 36.94it/s] 54%|#####4    | 54/100 [00:01<00:01, 35.02it/s] 58%|#####8    | 58/100 [00:01<00:01, 33.85it/s] 62%|######2   | 62/100 [00:01<00:01, 34.09it/s] 66%|######6   | 66/100 [00:02<00:01, 31.38it/s] 70%|#######   | 70/100 [00:02<00:00, 30.85it/s] 74%|#######4  | 74/100 [00:02<00:00, 31.85it/s] 78%|#######8  | 78/100 [00:02<00:00, 33.58it/s] 82%|########2 | 82/100 [00:02<00:00, 33.14it/s] 86%|########6 | 86/100 [00:02<00:00, 32.56it/s] 90%|######### | 90/100 [00:02<00:00, 33.06it/s] 94%|#########3| 94/100 [00:02<00:00, 32.60it/s] 98%|#########8| 98/100 [00:03<00:00, 27.54it/s]100%|##########| 100/100 [00:03<00:00, 31.75it/s]
+Train Epoch 1
+{
+    "Cosine_Loss": 0.5285388517379761,
+    "L1_Loss": 0.07502053800970315,
+    "L2_Loss": 0.15513555131852627,
+    "Loss": 0.15513555131852627,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.023212815199567558,
+    "Time_Data_Loading": 0.008457803726196289,
+    "Time_Epoch": 0.05257127285003662,
+    "Time_Log_Info": 6.196896235148112e-05,
+    "Time_Process_Batch": 0.00047626892725626625,
+    "Time_Train_Batch": 0.04325761397679647
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 1 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 38.19it/s]  8%|8         | 8/100 [00:00<00:02, 39.04it/s] 12%|#2        | 12/100 [00:00<00:02, 34.40it/s] 16%|#6        | 16/100 [00:00<00:02, 32.92it/s] 20%|##        | 20/100 [00:00<00:02, 32.91it/s] 24%|##4       | 24/100 [00:00<00:02, 34.21it/s] 28%|##8       | 28/100 [00:00<00:02, 33.88it/s] 32%|###2      | 32/100 [00:00<00:02, 33.96it/s] 37%|###7      | 37/100 [00:01<00:01, 37.21it/s] 42%|####2     | 42/100 [00:01<00:01, 38.04it/s] 46%|####6     | 46/100 [00:01<00:01, 35.38it/s] 50%|#####     | 50/100 [00:01<00:01, 33.61it/s] 54%|#####4    | 54/100 [00:01<00:01, 32.80it/s] 58%|#####8    | 58/100 [00:01<00:01, 31.60it/s] 62%|######2   | 62/100 [00:01<00:01, 32.11it/s] 66%|######6   | 66/100 [00:01<00:01, 30.74it/s] 70%|#######   | 70/100 [00:02<00:00, 32.69it/s] 74%|#######4  | 74/100 [00:02<00:00, 33.02it/s] 78%|#######8  | 78/100 [00:02<00:00, 31.16it/s] 82%|########2 | 82/100 [00:02<00:00, 31.24it/s] 86%|########6 | 86/100 [00:02<00:00, 31.13it/s] 90%|######### | 90/100 [00:02<00:00, 30.40it/s] 94%|#########3| 94/100 [00:02<00:00, 29.53it/s] 98%|#########8| 98/100 [00:03<00:00, 30.29it/s]100%|##########| 100/100 [00:03<00:00, 32.74it/s]
+Train Epoch 2
+{
+    "Cosine_Loss": 0.4231050404906273,
+    "L1_Loss": 0.054927571043372155,
+    "L2_Loss": 0.11034896530210972,
+    "Loss": 0.11034896530210972,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.03158008773012625,
+    "Time_Data_Loading": 0.008624823888142903,
+    "Time_Epoch": 0.05094682772954305,
+    "Time_Log_Info": 7.097323735555013e-05,
+    "Time_Process_Batch": 0.0004683494567871094,
+    "Time_Train_Batch": 0.0415008544921875
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 2 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:03, 31.06it/s]  8%|8         | 8/100 [00:00<00:03, 29.89it/s] 11%|#1        | 11/100 [00:00<00:02, 29.79it/s] 14%|#4        | 14/100 [00:00<00:02, 29.62it/s] 17%|#7        | 17/100 [00:00<00:02, 29.45it/s] 21%|##1       | 21/100 [00:00<00:02, 29.87it/s] 24%|##4       | 24/100 [00:00<00:02, 29.69it/s] 28%|##8       | 28/100 [00:00<00:02, 32.16it/s] 32%|###2      | 32/100 [00:01<00:02, 33.00it/s] 36%|###6      | 36/100 [00:01<00:01, 33.96it/s] 40%|####      | 40/100 [00:01<00:01, 35.22it/s] 44%|####4     | 44/100 [00:01<00:01, 35.81it/s] 48%|####8     | 48/100 [00:01<00:01, 35.83it/s] 52%|#####2    | 52/100 [00:01<00:01, 33.58it/s] 56%|#####6    | 56/100 [00:01<00:01, 29.62it/s] 60%|######    | 60/100 [00:01<00:01, 32.02it/s] 64%|######4   | 64/100 [00:01<00:01, 33.33it/s] 69%|######9   | 69/100 [00:02<00:00, 35.48it/s] 73%|#######3  | 73/100 [00:02<00:00, 36.23it/s] 78%|#######8  | 78/100 [00:02<00:00, 37.35it/s] 82%|########2 | 82/100 [00:02<00:00, 37.06it/s] 86%|########6 | 86/100 [00:02<00:00, 35.98it/s] 90%|######### | 90/100 [00:02<00:00, 35.05it/s] 94%|#########3| 94/100 [00:02<00:00, 35.93it/s] 98%|#########8| 98/100 [00:02<00:00, 36.74it/s]100%|##########| 100/100 [00:02<00:00, 34.09it/s]
+Train Epoch 3
+{
+    "Cosine_Loss": 0.39308717772364615,
+    "L1_Loss": 0.04029267081990838,
+    "L2_Loss": 0.08082827806472778,
+    "Loss": 0.08082827806472778,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.06260497681661946,
+    "Time_Data_Loading": 0.007566432158152263,
+    "Time_Epoch": 0.0489263375600179,
+    "Time_Log_Info": 6.069739659627279e-05,
+    "Time_Process_Batch": 0.00043878952662150067,
+    "Time_Train_Batch": 0.04057749112447103
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 3 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 37.52it/s]  8%|8         | 8/100 [00:00<00:02, 38.65it/s] 13%|#3        | 13/100 [00:00<00:02, 39.57it/s] 18%|#8        | 18/100 [00:00<00:02, 40.28it/s] 23%|##3       | 23/100 [00:00<00:02, 38.43it/s] 27%|##7       | 27/100 [00:00<00:02, 35.50it/s] 31%|###1      | 31/100 [00:00<00:01, 36.08it/s] 36%|###6      | 36/100 [00:00<00:01, 38.68it/s] 41%|####1     | 41/100 [00:01<00:01, 41.56it/s] 46%|####6     | 46/100 [00:01<00:01, 40.38it/s] 51%|#####1    | 51/100 [00:01<00:01, 39.23it/s] 55%|#####5    | 55/100 [00:01<00:01, 38.49it/s] 59%|#####8    | 59/100 [00:01<00:01, 38.09it/s] 63%|######3   | 63/100 [00:01<00:00, 38.08it/s] 67%|######7   | 67/100 [00:01<00:00, 37.44it/s] 71%|#######1  | 71/100 [00:01<00:00, 37.09it/s] 76%|#######6  | 76/100 [00:01<00:00, 40.02it/s] 81%|########1 | 81/100 [00:02<00:00, 40.65it/s] 86%|########6 | 86/100 [00:02<00:00, 39.66it/s] 90%|######### | 90/100 [00:02<00:00, 38.81it/s] 94%|#########3| 94/100 [00:02<00:00, 38.31it/s] 98%|#########8| 98/100 [00:02<00:00, 36.71it/s]100%|##########| 100/100 [00:02<00:00, 38.05it/s]
+Train Epoch 4
+{
+    "Cosine_Loss": 0.360705294907093,
+    "L1_Loss": 0.03224379204213619,
+    "L2_Loss": 0.0648845311999321,
+    "Loss": 0.0648845311999321,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.04058848373342698,
+    "Time_Data_Loading": 0.006782122453053792,
+    "Time_Epoch": 0.04386096000671387,
+    "Time_Log_Info": 6.773869196573893e-05,
+    "Time_Process_Batch": 0.0003952185312906901,
+    "Time_Train_Batch": 0.036248310407002764
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 4 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 32.88it/s]  9%|9         | 9/100 [00:00<00:02, 40.26it/s] 14%|#4        | 14/100 [00:00<00:02, 42.58it/s] 19%|#9        | 19/100 [00:00<00:01, 40.79it/s] 24%|##4       | 24/100 [00:00<00:02, 37.61it/s] 28%|##8       | 28/100 [00:00<00:01, 37.45it/s] 32%|###2      | 32/100 [00:00<00:01, 37.77it/s] 36%|###6      | 36/100 [00:00<00:01, 36.95it/s] 40%|####      | 40/100 [00:01<00:01, 36.72it/s] 45%|####5     | 45/100 [00:01<00:01, 39.18it/s] 50%|#####     | 50/100 [00:01<00:01, 40.55it/s] 55%|#####5    | 55/100 [00:01<00:01, 38.76it/s] 59%|#####8    | 59/100 [00:01<00:01, 38.82it/s] 64%|######4   | 64/100 [00:01<00:00, 39.19it/s] 68%|######8   | 68/100 [00:01<00:00, 38.87it/s] 72%|#######2  | 72/100 [00:01<00:00, 38.50it/s] 76%|#######6  | 76/100 [00:01<00:00, 37.68it/s] 80%|########  | 80/100 [00:02<00:00, 37.61it/s] 85%|########5 | 85/100 [00:02<00:00, 39.93it/s] 90%|######### | 90/100 [00:02<00:00, 41.53it/s] 95%|#########5| 95/100 [00:02<00:00, 40.83it/s]100%|##########| 100/100 [00:02<00:00, 41.04it/s]100%|##########| 100/100 [00:02<00:00, 39.20it/s]
+Train Epoch 5
+{
+    "Cosine_Loss": 0.3282296606898308,
+    "L1_Loss": 0.027709519881755115,
+    "L2_Loss": 0.05597736764699221,
+    "Loss": 0.05597736764699221,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.0428987112879804,
+    "Time_Data_Loading": 0.006382671991984049,
+    "Time_Epoch": 0.04257696469624837,
+    "Time_Log_Info": 7.457733154296875e-05,
+    "Time_Process_Batch": 0.0004210035006205241,
+    "Time_Train_Batch": 0.03544469277064006
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 5 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 34.95it/s]  8%|8         | 8/100 [00:00<00:02, 35.04it/s] 12%|#2        | 12/100 [00:00<00:02, 32.84it/s] 16%|#6        | 16/100 [00:00<00:02, 32.74it/s] 20%|##        | 20/100 [00:00<00:02, 34.67it/s] 25%|##5       | 25/100 [00:00<00:02, 37.38it/s] 30%|###       | 30/100 [00:00<00:01, 38.13it/s] 34%|###4      | 34/100 [00:00<00:01, 37.51it/s] 38%|###8      | 38/100 [00:01<00:01, 37.54it/s] 42%|####2     | 42/100 [00:01<00:01, 37.14it/s] 46%|####6     | 46/100 [00:01<00:01, 37.05it/s] 50%|#####     | 50/100 [00:01<00:01, 36.87it/s] 54%|#####4    | 54/100 [00:01<00:01, 34.47it/s] 58%|#####8    | 58/100 [00:01<00:01, 35.34it/s] 62%|######2   | 62/100 [00:01<00:01, 35.67it/s] 66%|######6   | 66/100 [00:01<00:01, 33.48it/s] 70%|#######   | 70/100 [00:01<00:00, 34.18it/s] 74%|#######4  | 74/100 [00:02<00:00, 35.25it/s] 78%|#######8  | 78/100 [00:02<00:00, 34.81it/s] 82%|########2 | 82/100 [00:02<00:00, 35.44it/s] 86%|########6 | 86/100 [00:02<00:00, 36.36it/s] 90%|######### | 90/100 [00:02<00:00, 36.31it/s] 95%|#########5| 95/100 [00:02<00:00, 38.99it/s]100%|##########| 100/100 [00:02<00:00, 38.18it/s]100%|##########| 100/100 [00:02<00:00, 36.15it/s]
+Train Epoch 6
+{
+    "Cosine_Loss": 0.294758602976799,
+    "L1_Loss": 0.0247721485234797,
+    "L2_Loss": 0.05024144254624843,
+    "Loss": 0.05024144254624843,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.05390392432143926,
+    "Time_Data_Loading": 0.007248679796854655,
+    "Time_Epoch": 0.04616253773371379,
+    "Time_Log_Info": 7.51495361328125e-05,
+    "Time_Process_Batch": 0.0004641890525817871,
+    "Time_Train_Batch": 0.038086803754170735
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 6 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 37.60it/s]  8%|8         | 8/100 [00:00<00:02, 38.70it/s] 12%|#2        | 12/100 [00:00<00:02, 38.48it/s] 16%|#6        | 16/100 [00:00<00:02, 38.29it/s] 20%|##        | 20/100 [00:00<00:02, 36.58it/s] 24%|##4       | 24/100 [00:00<00:02, 36.51it/s] 29%|##9       | 29/100 [00:00<00:01, 39.01it/s] 34%|###4      | 34/100 [00:00<00:01, 39.55it/s] 38%|###8      | 38/100 [00:00<00:01, 39.14it/s] 42%|####2     | 42/100 [00:01<00:01, 37.88it/s] 46%|####6     | 46/100 [00:01<00:01, 37.75it/s] 50%|#####     | 50/100 [00:01<00:01, 36.96it/s] 54%|#####4    | 54/100 [00:01<00:01, 37.32it/s] 58%|#####8    | 58/100 [00:01<00:01, 37.22it/s] 62%|######2   | 62/100 [00:01<00:01, 37.80it/s] 67%|######7   | 67/100 [00:01<00:00, 39.09it/s] 72%|#######2  | 72/100 [00:01<00:00, 40.58it/s] 77%|#######7  | 77/100 [00:02<00:00, 39.49it/s] 81%|########1 | 81/100 [00:02<00:00, 38.19it/s] 85%|########5 | 85/100 [00:02<00:00, 37.12it/s] 89%|########9 | 89/100 [00:02<00:00, 33.86it/s] 93%|#########3| 93/100 [00:02<00:00, 30.76it/s] 98%|#########8| 98/100 [00:02<00:00, 33.31it/s]100%|##########| 100/100 [00:02<00:00, 36.90it/s]
+Train Epoch 7
+{
+    "Cosine_Loss": 0.2717922739684582,
+    "L1_Loss": 0.02265321534126997,
+    "L2_Loss": 0.04609542910009622,
+    "Loss": 0.04609542910009622,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.04687955051576864,
+    "Time_Data_Loading": 0.006972873210906982,
+    "Time_Epoch": 0.04521222511927287,
+    "Time_Log_Info": 6.527900695800782e-05,
+    "Time_Process_Batch": 0.00040309826532999675,
+    "Time_Train_Batch": 0.037536497910817465
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 7 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 44.77it/s] 10%|#         | 10/100 [00:00<00:02, 40.39it/s] 15%|#5        | 15/100 [00:00<00:02, 40.28it/s] 20%|##        | 20/100 [00:00<00:02, 38.12it/s] 24%|##4       | 24/100 [00:00<00:02, 37.16it/s] 28%|##8       | 28/100 [00:00<00:01, 36.29it/s] 32%|###2      | 32/100 [00:00<00:01, 37.00it/s] 37%|###7      | 37/100 [00:00<00:01, 38.75it/s] 42%|####2     | 42/100 [00:01<00:01, 40.38it/s] 47%|####6     | 47/100 [00:01<00:01, 40.88it/s] 52%|#####2    | 52/100 [00:01<00:01, 39.56it/s] 56%|#####6    | 56/100 [00:01<00:01, 39.57it/s] 60%|######    | 60/100 [00:01<00:01, 39.44it/s] 64%|######4   | 64/100 [00:01<00:00, 39.34it/s] 68%|######8   | 68/100 [00:01<00:00, 38.68it/s] 72%|#######2  | 72/100 [00:01<00:00, 37.40it/s] 77%|#######7  | 77/100 [00:01<00:00, 39.77it/s] 82%|########2 | 82/100 [00:02<00:00, 41.45it/s] 87%|########7 | 87/100 [00:02<00:00, 39.56it/s] 91%|#########1| 91/100 [00:02<00:00, 37.13it/s] 95%|#########5| 95/100 [00:02<00:00, 36.58it/s] 99%|#########9| 99/100 [00:02<00:00, 36.47it/s]100%|##########| 100/100 [00:02<00:00, 38.53it/s]
+Train Epoch 8
+{
+    "Cosine_Loss": 0.2529678101837635,
+    "L1_Loss": 0.021348336171358825,
+    "L2_Loss": 0.04364261996001005,
+    "Loss": 0.04364261996001005,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.054960951453495,
+    "Time_Data_Loading": 0.006272204717000325,
+    "Time_Epoch": 0.0432883103688558,
+    "Time_Log_Info": 5.194346110026042e-05,
+    "Time_Process_Batch": 0.0004393657048543294,
+    "Time_Train_Batch": 0.03631874720255534
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 8 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 33.16it/s]  8%|8         | 8/100 [00:00<00:02, 35.40it/s] 13%|#3        | 13/100 [00:00<00:02, 37.96it/s] 18%|#8        | 18/100 [00:00<00:02, 40.45it/s] 23%|##3       | 23/100 [00:00<00:01, 38.74it/s] 27%|##7       | 27/100 [00:00<00:01, 37.37it/s] 31%|###1      | 31/100 [00:00<00:01, 37.57it/s] 35%|###5      | 35/100 [00:00<00:01, 36.92it/s] 40%|####      | 40/100 [00:01<00:01, 38.09it/s] 44%|####4     | 44/100 [00:01<00:01, 37.20it/s] 48%|####8     | 48/100 [00:01<00:01, 37.30it/s] 53%|#####3    | 53/100 [00:01<00:01, 40.14it/s] 58%|#####8    | 58/100 [00:01<00:01, 41.56it/s] 63%|######3   | 63/100 [00:01<00:00, 40.16it/s] 68%|######8   | 68/100 [00:01<00:00, 38.32it/s] 73%|#######3  | 73/100 [00:01<00:00, 38.35it/s] 77%|#######7  | 77/100 [00:02<00:00, 38.44it/s] 81%|########1 | 81/100 [00:02<00:00, 37.37it/s] 85%|########5 | 85/100 [00:02<00:00, 36.01it/s] 90%|######### | 90/100 [00:02<00:00, 38.54it/s] 95%|#########5| 95/100 [00:02<00:00, 41.25it/s]100%|##########| 100/100 [00:02<00:00, 39.21it/s]100%|##########| 100/100 [00:02<00:00, 38.46it/s]
+Train Epoch 9
+{
+    "Cosine_Loss": 0.2380424903333187,
+    "L1_Loss": 0.020121864844113588,
+    "L2_Loss": 0.04117436002939939,
+    "Loss": 0.04117436002939939,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.05168160430437183,
+    "Time_Data_Loading": 0.006502687931060791,
+    "Time_Epoch": 0.04344213008880615,
+    "Time_Log_Info": 4.840294520060222e-05,
+    "Time_Process_Batch": 0.000446772575378418,
+    "Time_Train_Batch": 0.03613135019938151
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 9 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 33.74it/s]  8%|8         | 8/100 [00:00<00:02, 36.73it/s] 12%|#2        | 12/100 [00:00<00:02, 36.53it/s] 16%|#6        | 16/100 [00:00<00:02, 36.31it/s] 20%|##        | 20/100 [00:00<00:02, 36.82it/s] 24%|##4       | 24/100 [00:00<00:02, 37.52it/s] 28%|##8       | 28/100 [00:00<00:01, 36.29it/s] 33%|###3      | 33/100 [00:00<00:01, 36.84it/s] 37%|###7      | 37/100 [00:01<00:01, 36.33it/s] 41%|####1     | 41/100 [00:01<00:01, 37.05it/s] 45%|####5     | 45/100 [00:01<00:01, 36.49it/s] 49%|####9     | 49/100 [00:01<00:01, 36.90it/s] 53%|#####3    | 53/100 [00:01<00:01, 36.59it/s] 57%|#####6    | 57/100 [00:01<00:01, 36.28it/s] 62%|######2   | 62/100 [00:01<00:01, 37.99it/s] 67%|######7   | 67/100 [00:01<00:00, 41.12it/s] 72%|#######2  | 72/100 [00:01<00:00, 40.28it/s] 77%|#######7  | 77/100 [00:02<00:00, 38.96it/s] 81%|########1 | 81/100 [00:02<00:00, 38.86it/s] 85%|########5 | 85/100 [00:02<00:00, 39.03it/s] 89%|########9 | 89/100 [00:02<00:00, 38.79it/s] 93%|#########3| 93/100 [00:02<00:00, 38.09it/s] 97%|#########7| 97/100 [00:02<00:00, 38.38it/s]100%|##########| 100/100 [00:02<00:00, 37.74it/s]
+Train Epoch 10
+{
+    "Cosine_Loss": 0.22836852818727493,
+    "L1_Loss": 0.019352299124002457,
+    "L2_Loss": 0.03972353095188737,
+    "Loss": 0.03972353095188737,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.061697421352214406,
+    "Time_Data_Loading": 0.006461413701375326,
+    "Time_Epoch": 0.04419074058532715,
+    "Time_Log_Info": 5.4943561553955075e-05,
+    "Time_Process_Batch": 0.0004158178965250651,
+    "Time_Train_Batch": 0.03704506556193034
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 10 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 47.09it/s] 10%|#         | 10/100 [00:00<00:02, 40.37it/s] 15%|#5        | 15/100 [00:00<00:02, 37.44it/s] 19%|#9        | 19/100 [00:00<00:02, 37.75it/s] 23%|##3       | 23/100 [00:00<00:02, 37.89it/s] 27%|##7       | 27/100 [00:00<00:01, 37.44it/s] 31%|###1      | 31/100 [00:00<00:01, 35.33it/s] 35%|###5      | 35/100 [00:00<00:01, 35.16it/s] 40%|####      | 40/100 [00:01<00:01, 38.55it/s] 45%|####5     | 45/100 [00:01<00:01, 38.95it/s] 49%|####9     | 49/100 [00:01<00:01, 36.01it/s] 53%|#####3    | 53/100 [00:01<00:01, 34.85it/s] 57%|#####6    | 57/100 [00:01<00:01, 34.23it/s] 61%|######1   | 61/100 [00:01<00:01, 33.52it/s] 65%|######5   | 65/100 [00:01<00:01, 31.54it/s] 69%|######9   | 69/100 [00:01<00:00, 32.62it/s] 73%|#######3  | 73/100 [00:02<00:00, 33.91it/s] 77%|#######7  | 77/100 [00:02<00:00, 34.65it/s] 81%|########1 | 81/100 [00:02<00:00, 34.75it/s] 85%|########5 | 85/100 [00:02<00:00, 34.83it/s] 90%|######### | 90/100 [00:02<00:00, 35.78it/s] 94%|#########3| 94/100 [00:02<00:00, 36.00it/s] 98%|#########8| 98/100 [00:02<00:00, 36.44it/s]100%|##########| 100/100 [00:02<00:00, 35.85it/s]
+Train Epoch 11
+{
+    "Cosine_Loss": 0.21953701242804527,
+    "L1_Loss": 0.01877676366828382,
+    "L2_Loss": 0.03864082906395197,
+    "Loss": 0.03864082906395197,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07429454808166155,
+    "Time_Data_Loading": 0.006575604279836019,
+    "Time_Epoch": 0.046561857064565025,
+    "Time_Log_Info": 5.683501561482747e-05,
+    "Time_Process_Batch": 0.0004047433535257975,
+    "Time_Train_Batch": 0.03923828999201457
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 11 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 37.71it/s]  9%|9         | 9/100 [00:00<00:02, 41.95it/s] 14%|#4        | 14/100 [00:00<00:02, 42.19it/s] 19%|#9        | 19/100 [00:00<00:02, 39.25it/s] 23%|##3       | 23/100 [00:00<00:02, 37.96it/s] 27%|##7       | 27/100 [00:00<00:02, 34.52it/s] 31%|###1      | 31/100 [00:00<00:01, 35.78it/s] 35%|###5      | 35/100 [00:00<00:01, 36.33it/s] 39%|###9      | 39/100 [00:01<00:01, 36.54it/s] 44%|####4     | 44/100 [00:01<00:01, 39.01it/s] 49%|####9     | 49/100 [00:01<00:01, 40.54it/s] 54%|#####4    | 54/100 [00:01<00:01, 37.70it/s] 58%|#####8    | 58/100 [00:01<00:01, 34.49it/s] 62%|######2   | 62/100 [00:01<00:01, 33.21it/s] 66%|######6   | 66/100 [00:01<00:01, 33.59it/s] 70%|#######   | 70/100 [00:01<00:01, 28.94it/s] 74%|#######4  | 74/100 [00:02<00:01, 25.33it/s] 77%|#######7  | 77/100 [00:02<00:00, 25.66it/s] 80%|########  | 80/100 [00:02<00:00, 26.20it/s] 83%|########2 | 83/100 [00:02<00:00, 26.36it/s] 87%|########7 | 87/100 [00:02<00:00, 28.56it/s] 90%|######### | 90/100 [00:02<00:00, 27.80it/s] 94%|#########3| 94/100 [00:02<00:00, 28.01it/s] 97%|#########7| 97/100 [00:03<00:00, 24.85it/s]100%|##########| 100/100 [00:03<00:00, 22.47it/s]100%|##########| 100/100 [00:03<00:00, 30.91it/s]
+Train Epoch 12
+{
+    "Cosine_Loss": 0.2113865765184164,
+    "L1_Loss": 0.017824217518791555,
+    "L2_Loss": 0.036653680503368376,
+    "Loss": 0.036653680503368376,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.05561462817498977,
+    "Time_Data_Loading": 0.007826236883799235,
+    "Time_Epoch": 0.054018131891886395,
+    "Time_Log_Info": 6.92129135131836e-05,
+    "Time_Process_Batch": 0.0005290508270263672,
+    "Time_Train_Batch": 0.045205255349477134
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 12 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  2%|2         | 2/100 [00:00<00:05, 18.74it/s]  5%|5         | 5/100 [00:00<00:04, 21.89it/s]  9%|9         | 9/100 [00:00<00:03, 27.59it/s] 12%|#2        | 12/100 [00:00<00:03, 26.68it/s] 15%|#5        | 15/100 [00:00<00:03, 26.30it/s] 18%|#8        | 18/100 [00:00<00:03, 24.97it/s] 21%|##1       | 21/100 [00:00<00:03, 23.46it/s] 24%|##4       | 24/100 [00:00<00:03, 25.12it/s] 27%|##7       | 27/100 [00:01<00:02, 25.34it/s] 30%|###       | 30/100 [00:01<00:02, 25.41it/s] 33%|###3      | 33/100 [00:01<00:02, 25.92it/s] 37%|###7      | 37/100 [00:01<00:02, 27.70it/s] 41%|####1     | 41/100 [00:01<00:02, 28.99it/s] 45%|####5     | 45/100 [00:01<00:01, 30.22it/s] 49%|####9     | 49/100 [00:01<00:01, 32.00it/s] 53%|#####3    | 53/100 [00:01<00:01, 33.67it/s] 57%|#####6    | 57/100 [00:01<00:01, 35.30it/s] 61%|######1   | 61/100 [00:02<00:01, 33.27it/s] 65%|######5   | 65/100 [00:02<00:01, 31.97it/s] 69%|######9   | 69/100 [00:02<00:00, 31.92it/s] 73%|#######3  | 73/100 [00:02<00:00, 32.43it/s] 77%|#######7  | 77/100 [00:02<00:00, 33.08it/s] 81%|########1 | 81/100 [00:02<00:00, 33.77it/s] 86%|########6 | 86/100 [00:02<00:00, 36.26it/s] 91%|#########1| 91/100 [00:02<00:00, 37.82it/s] 95%|#########5| 95/100 [00:03<00:00, 36.54it/s] 99%|#########9| 99/100 [00:03<00:00, 35.94it/s]100%|##########| 100/100 [00:03<00:00, 30.80it/s]
+Train Epoch 13
+{
+    "Cosine_Loss": 0.20540663883090018,
+    "L1_Loss": 0.017391776591539385,
+    "L2_Loss": 0.03586640190333128,
+    "Loss": 0.03586640190333128,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.060834462348966556,
+    "Time_Data_Loading": 0.008550691604614257,
+    "Time_Epoch": 0.05414952437082927,
+    "Time_Log_Info": 7.039705912272135e-05,
+    "Time_Process_Batch": 0.0005339503288269043,
+    "Time_Train_Batch": 0.044613226254781084
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 13 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:03, 29.06it/s]  7%|7         | 7/100 [00:00<00:02, 32.91it/s] 11%|#1        | 11/100 [00:00<00:02, 33.34it/s] 15%|#5        | 15/100 [00:00<00:02, 34.49it/s] 20%|##        | 20/100 [00:00<00:02, 37.13it/s] 25%|##5       | 25/100 [00:00<00:02, 37.46it/s] 29%|##9       | 29/100 [00:00<00:02, 33.71it/s] 33%|###3      | 33/100 [00:00<00:02, 32.17it/s] 37%|###7      | 37/100 [00:01<00:01, 32.00it/s] 41%|####1     | 41/100 [00:01<00:01, 32.87it/s] 45%|####5     | 45/100 [00:01<00:01, 33.27it/s] 49%|####9     | 49/100 [00:01<00:01, 33.80it/s] 53%|#####3    | 53/100 [00:01<00:01, 34.95it/s] 58%|#####8    | 58/100 [00:01<00:01, 37.03it/s] 62%|######2   | 62/100 [00:01<00:01, 36.45it/s] 66%|######6   | 66/100 [00:01<00:00, 35.78it/s] 70%|#######   | 70/100 [00:02<00:00, 33.56it/s] 74%|#######4  | 74/100 [00:02<00:00, 33.82it/s] 78%|#######8  | 78/100 [00:02<00:00, 32.68it/s] 82%|########2 | 82/100 [00:02<00:00, 33.30it/s] 86%|########6 | 86/100 [00:02<00:00, 32.62it/s] 91%|#########1| 91/100 [00:02<00:00, 34.99it/s] 95%|#########5| 95/100 [00:02<00:00, 34.77it/s] 99%|#########9| 99/100 [00:02<00:00, 33.57it/s]100%|##########| 100/100 [00:02<00:00, 34.06it/s]
+Train Epoch 14
+{
+    "Cosine_Loss": 0.1956424590200186,
+    "L1_Loss": 0.016886703353375197,
+    "L2_Loss": 0.03480192082002759,
+    "Loss": 0.03480192082002759,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.06008268458190287,
+    "Time_Data_Loading": 0.007361563046773275,
+    "Time_Epoch": 0.04900156656901042,
+    "Time_Log_Info": 8.680423100789388e-05,
+    "Time_Process_Batch": 0.0004703203837076823,
+    "Time_Train_Batch": 0.0407473882039388
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 14 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:04, 22.76it/s]  7%|7         | 7/100 [00:00<00:03, 26.70it/s] 10%|#         | 10/100 [00:00<00:03, 25.93it/s] 13%|#3        | 13/100 [00:00<00:03, 26.82it/s] 16%|#6        | 16/100 [00:00<00:03, 27.68it/s] 19%|#9        | 19/100 [00:00<00:03, 25.61it/s] 22%|##2       | 22/100 [00:00<00:03, 24.66it/s] 25%|##5       | 25/100 [00:00<00:03, 24.48it/s] 28%|##8       | 28/100 [00:01<00:02, 25.05it/s] 32%|###2      | 32/100 [00:01<00:02, 26.66it/s] 35%|###5      | 35/100 [00:01<00:02, 25.97it/s] 38%|###8      | 38/100 [00:01<00:02, 24.92it/s] 41%|####1     | 41/100 [00:01<00:02, 24.19it/s] 44%|####4     | 44/100 [00:01<00:02, 23.17it/s] 47%|####6     | 47/100 [00:01<00:02, 24.10it/s] 51%|#####1    | 51/100 [00:02<00:01, 25.79it/s] 55%|#####5    | 55/100 [00:02<00:01, 27.60it/s] 59%|#####8    | 59/100 [00:02<00:01, 28.39it/s] 62%|######2   | 62/100 [00:02<00:01, 25.64it/s] 65%|######5   | 65/100 [00:02<00:01, 25.17it/s] 68%|######8   | 68/100 [00:02<00:01, 25.75it/s] 71%|#######1  | 71/100 [00:02<00:01, 25.00it/s] 74%|#######4  | 74/100 [00:02<00:01, 24.06it/s] 77%|#######7  | 77/100 [00:03<00:01, 22.42it/s] 80%|########  | 80/100 [00:03<00:00, 21.84it/s] 83%|########2 | 83/100 [00:03<00:00, 21.56it/s] 86%|########6 | 86/100 [00:03<00:00, 20.67it/s] 89%|########9 | 89/100 [00:03<00:00, 20.62it/s] 92%|#########2| 92/100 [00:03<00:00, 21.33it/s] 95%|#########5| 95/100 [00:03<00:00, 22.25it/s] 98%|#########8| 98/100 [00:04<00:00, 23.90it/s]100%|##########| 100/100 [00:04<00:00, 24.33it/s]
+Train Epoch 15
+{
+    "Cosine_Loss": 0.19096820756793023,
+    "L1_Loss": 0.016574635170400143,
+    "L2_Loss": 0.03414368838071823,
+    "Loss": 0.03414368838071823,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.06721345003503303,
+    "Time_Data_Loading": 0.010480300585428873,
+    "Time_Epoch": 0.06861968437830607,
+    "Time_Log_Info": 7.133086522420247e-05,
+    "Time_Process_Batch": 0.0006051460901896158,
+    "Time_Train_Batch": 0.056988040606180825
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 15 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:04, 23.49it/s]  7%|7         | 7/100 [00:00<00:03, 29.19it/s] 11%|#1        | 11/100 [00:00<00:02, 32.42it/s] 15%|#5        | 15/100 [00:00<00:02, 33.62it/s] 19%|#9        | 19/100 [00:00<00:02, 31.45it/s] 23%|##3       | 23/100 [00:00<00:02, 29.75it/s] 27%|##7       | 27/100 [00:00<00:02, 29.59it/s] 31%|###1      | 31/100 [00:01<00:02, 30.80it/s] 35%|###5      | 35/100 [00:01<00:02, 30.43it/s] 39%|###9      | 39/100 [00:01<00:01, 31.77it/s] 43%|####3     | 43/100 [00:01<00:01, 32.95it/s] 47%|####6     | 47/100 [00:01<00:01, 34.66it/s] 51%|#####1    | 51/100 [00:01<00:01, 34.25it/s] 55%|#####5    | 55/100 [00:01<00:01, 32.96it/s] 59%|#####8    | 59/100 [00:01<00:01, 32.74it/s] 63%|######3   | 63/100 [00:01<00:01, 32.31it/s] 67%|######7   | 67/100 [00:02<00:01, 32.84it/s] 71%|#######1  | 71/100 [00:02<00:00, 32.33it/s] 76%|#######6  | 76/100 [00:02<00:00, 34.93it/s] 81%|########1 | 81/100 [00:02<00:00, 36.51it/s] 85%|########5 | 85/100 [00:02<00:00, 33.57it/s] 89%|########9 | 89/100 [00:02<00:00, 33.63it/s] 93%|#########3| 93/100 [00:02<00:00, 31.66it/s] 97%|#########7| 97/100 [00:03<00:00, 29.80it/s]100%|##########| 100/100 [00:03<00:00, 31.59it/s]
+Train Epoch 16
+{
+    "Cosine_Loss": 0.18712394088506698,
+    "L1_Loss": 0.01598341254517436,
+    "L2_Loss": 0.0329576070047915,
+    "Loss": 0.0329576070047915,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.06364827375002279,
+    "Time_Data_Loading": 0.007796665032704671,
+    "Time_Epoch": 0.05279155969619751,
+    "Time_Log_Info": 4.84466552734375e-05,
+    "Time_Process_Batch": 0.0005316694577534993,
+    "Time_Train_Batch": 0.044193796316782635
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 16 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:04, 21.07it/s]  6%|6         | 6/100 [00:00<00:03, 24.56it/s] 10%|#         | 10/100 [00:00<00:03, 26.62it/s] 13%|#3        | 13/100 [00:00<00:03, 25.35it/s] 16%|#6        | 16/100 [00:00<00:03, 24.32it/s] 19%|#9        | 19/100 [00:00<00:03, 23.19it/s] 22%|##2       | 22/100 [00:00<00:03, 23.53it/s] 25%|##5       | 25/100 [00:01<00:03, 24.25it/s] 28%|##8       | 28/100 [00:01<00:02, 24.59it/s] 31%|###1      | 31/100 [00:01<00:02, 24.06it/s] 34%|###4      | 34/100 [00:01<00:02, 24.09it/s] 37%|###7      | 37/100 [00:01<00:02, 24.90it/s] 41%|####1     | 41/100 [00:01<00:02, 27.67it/s] 45%|####5     | 45/100 [00:01<00:01, 28.63it/s] 48%|####8     | 48/100 [00:01<00:02, 25.86it/s] 51%|#####1    | 51/100 [00:02<00:01, 25.74it/s] 55%|#####5    | 55/100 [00:02<00:01, 27.88it/s] 59%|#####8    | 59/100 [00:02<00:01, 30.74it/s] 63%|######3   | 63/100 [00:02<00:01, 32.05it/s] 67%|######7   | 67/100 [00:02<00:00, 33.71it/s] 71%|#######1  | 71/100 [00:02<00:00, 33.78it/s] 75%|#######5  | 75/100 [00:02<00:00, 35.11it/s] 79%|#######9  | 79/100 [00:02<00:00, 36.31it/s] 83%|########2 | 83/100 [00:02<00:00, 36.62it/s] 87%|########7 | 87/100 [00:03<00:00, 37.53it/s] 92%|#########2| 92/100 [00:03<00:00, 39.04it/s] 97%|#########7| 97/100 [00:03<00:00, 39.12it/s]100%|##########| 100/100 [00:03<00:00, 29.94it/s]
+Train Epoch 17
+{
+    "Cosine_Loss": 0.18267840147018433,
+    "L1_Loss": 0.015691974591463806,
+    "L2_Loss": 0.03239422507584095,
+    "Loss": 0.03239422507584095,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07500642824014904,
+    "Time_Data_Loading": 0.008254126707712809,
+    "Time_Epoch": 0.05572369893391927,
+    "Time_Log_Info": 6.0220559438069664e-05,
+    "Time_Process_Batch": 0.0005666255950927734,
+    "Time_Train_Batch": 0.046487176418304445
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 17 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:04, 22.66it/s]  6%|6         | 6/100 [00:00<00:04, 23.12it/s]  9%|9         | 9/100 [00:00<00:03, 24.69it/s] 12%|#2        | 12/100 [00:00<00:03, 25.05it/s] 15%|#5        | 15/100 [00:00<00:03, 25.05it/s] 19%|#9        | 19/100 [00:00<00:02, 28.94it/s] 22%|##2       | 22/100 [00:00<00:02, 28.31it/s] 25%|##5       | 25/100 [00:00<00:03, 24.95it/s] 28%|##8       | 28/100 [00:01<00:02, 24.13it/s] 31%|###1      | 31/100 [00:01<00:02, 23.71it/s] 35%|###5      | 35/100 [00:01<00:02, 26.19it/s] 39%|###9      | 39/100 [00:01<00:02, 29.07it/s] 44%|####4     | 44/100 [00:01<00:01, 32.35it/s] 49%|####9     | 49/100 [00:01<00:01, 35.80it/s] 53%|#####3    | 53/100 [00:01<00:01, 36.56it/s] 57%|#####6    | 57/100 [00:01<00:01, 34.77it/s] 61%|######1   | 61/100 [00:02<00:01, 32.38it/s] 65%|######5   | 65/100 [00:02<00:01, 29.65it/s] 69%|######9   | 69/100 [00:02<00:01, 30.82it/s] 73%|#######3  | 73/100 [00:02<00:00, 31.61it/s] 78%|#######8  | 78/100 [00:02<00:00, 34.52it/s] 83%|########2 | 83/100 [00:02<00:00, 37.42it/s] 87%|########7 | 87/100 [00:02<00:00, 37.68it/s] 91%|#########1| 91/100 [00:02<00:00, 35.28it/s] 95%|#########5| 95/100 [00:03<00:00, 34.94it/s] 99%|#########9| 99/100 [00:03<00:00, 35.67it/s]100%|##########| 100/100 [00:03<00:00, 31.10it/s]
+Train Epoch 18
+{
+    "Cosine_Loss": 0.18316198624670504,
+    "L1_Loss": 0.015500398958101869,
+    "L2_Loss": 0.03201992262154817,
+    "Loss": 0.03201992262154817,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.0881935645582962,
+    "Time_Data_Loading": 0.007856623331705729,
+    "Time_Epoch": 0.05368009805679321,
+    "Time_Log_Info": 6.258090337117513e-05,
+    "Time_Process_Batch": 0.0005486329396565755,
+    "Time_Train_Batch": 0.0448489785194397
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 18 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:03, 25.89it/s]  6%|6         | 6/100 [00:00<00:03, 26.00it/s] 11%|#1        | 11/100 [00:00<00:02, 33.40it/s] 15%|#5        | 15/100 [00:00<00:02, 34.40it/s] 19%|#9        | 19/100 [00:00<00:02, 31.73it/s] 23%|##3       | 23/100 [00:00<00:02, 31.41it/s] 27%|##7       | 27/100 [00:00<00:02, 32.47it/s] 31%|###1      | 31/100 [00:00<00:02, 33.27it/s] 35%|###5      | 35/100 [00:01<00:01, 34.27it/s] 39%|###9      | 39/100 [00:01<00:01, 34.04it/s] 44%|####4     | 44/100 [00:01<00:01, 36.41it/s] 49%|####9     | 49/100 [00:01<00:01, 37.71it/s] 53%|#####3    | 53/100 [00:01<00:01, 35.68it/s] 57%|#####6    | 57/100 [00:01<00:01, 34.01it/s] 61%|######1   | 61/100 [00:01<00:01, 32.58it/s] 65%|######5   | 65/100 [00:01<00:01, 32.32it/s] 69%|######9   | 69/100 [00:02<00:00, 32.61it/s] 73%|#######3  | 73/100 [00:02<00:00, 33.77it/s] 77%|#######7  | 77/100 [00:02<00:00, 34.68it/s] 82%|########2 | 82/100 [00:02<00:00, 37.83it/s] 86%|########6 | 86/100 [00:02<00:00, 37.78it/s] 90%|######### | 90/100 [00:02<00:00, 37.59it/s] 94%|#########3| 94/100 [00:02<00:00, 36.39it/s] 98%|#########8| 98/100 [00:02<00:00, 32.84it/s]100%|##########| 100/100 [00:02<00:00, 33.98it/s]
+Train Epoch 19
+{
+    "Cosine_Loss": 0.17416140481829642,
+    "L1_Loss": 0.015080817434936762,
+    "L2_Loss": 0.031179194916039706,
+    "Loss": 0.031179194916039706,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07738413067661895,
+    "Time_Data_Loading": 0.006916431585947672,
+    "Time_Epoch": 0.049096492926279704,
+    "Time_Log_Info": 5.879799524943034e-05,
+    "Time_Process_Batch": 0.0004100402196248372,
+    "Time_Train_Batch": 0.041427262624104816
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 19 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:03, 29.11it/s]  8%|8         | 8/100 [00:00<00:02, 30.73it/s] 13%|#3        | 13/100 [00:00<00:02, 34.30it/s] 17%|#7        | 17/100 [00:00<00:02, 35.44it/s] 21%|##1       | 21/100 [00:00<00:02, 33.88it/s] 25%|##5       | 25/100 [00:00<00:02, 33.56it/s] 29%|##9       | 29/100 [00:00<00:02, 33.11it/s] 33%|###3      | 33/100 [00:00<00:02, 32.87it/s] 37%|###7      | 37/100 [00:01<00:01, 32.62it/s] 41%|####1     | 41/100 [00:01<00:01, 32.72it/s] 46%|####6     | 46/100 [00:01<00:01, 35.37it/s] 50%|#####     | 50/100 [00:01<00:01, 36.54it/s] 54%|#####4    | 54/100 [00:01<00:01, 34.33it/s] 58%|#####8    | 58/100 [00:01<00:01, 33.24it/s] 62%|######2   | 62/100 [00:01<00:01, 31.04it/s] 66%|######6   | 66/100 [00:01<00:01, 31.38it/s] 70%|#######   | 70/100 [00:02<00:00, 31.48it/s] 74%|#######4  | 74/100 [00:02<00:00, 30.95it/s] 79%|#######9  | 79/100 [00:02<00:00, 34.20it/s] 83%|########2 | 83/100 [00:02<00:00, 34.85it/s] 87%|########7 | 87/100 [00:02<00:00, 35.07it/s] 91%|#########1| 91/100 [00:02<00:00, 35.15it/s] 95%|#########5| 95/100 [00:02<00:00, 35.37it/s] 99%|#########9| 99/100 [00:02<00:00, 35.27it/s]100%|##########| 100/100 [00:02<00:00, 33.73it/s]
+Train Epoch 20
+{
+    "Cosine_Loss": 0.16997937880456448,
+    "L1_Loss": 0.014777715280652047,
+    "L2_Loss": 0.030589321721345188,
+    "Loss": 0.030589321721345188,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07387593658809237,
+    "Time_Data_Loading": 0.0066909273465474445,
+    "Time_Epoch": 0.049447822570800784,
+    "Time_Log_Info": 5.581378936767578e-05,
+    "Time_Process_Batch": 0.0003946781158447266,
+    "Time_Train_Batch": 0.04204166730244954
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 20 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 34.76it/s]  8%|8         | 8/100 [00:00<00:02, 35.07it/s] 12%|#2        | 12/100 [00:00<00:02, 31.57it/s] 17%|#7        | 17/100 [00:00<00:02, 34.91it/s] 21%|##1       | 21/100 [00:00<00:02, 33.07it/s] 25%|##5       | 25/100 [00:00<00:02, 32.21it/s] 29%|##9       | 29/100 [00:00<00:02, 33.06it/s] 33%|###3      | 33/100 [00:01<00:02, 30.39it/s] 37%|###7      | 37/100 [00:01<00:02, 28.58it/s] 41%|####1     | 41/100 [00:01<00:02, 29.09it/s] 44%|####4     | 44/100 [00:01<00:01, 29.01it/s] 47%|####6     | 47/100 [00:01<00:01, 29.08it/s] 50%|#####     | 50/100 [00:01<00:01, 26.86it/s] 53%|#####3    | 53/100 [00:01<00:01, 25.50it/s] 56%|#####6    | 56/100 [00:01<00:01, 22.33it/s] 59%|#####8    | 59/100 [00:02<00:01, 23.61it/s] 63%|######3   | 63/100 [00:02<00:01, 25.53it/s] 67%|######7   | 67/100 [00:02<00:01, 27.08it/s] 70%|#######   | 70/100 [00:02<00:01, 27.03it/s] 73%|#######3  | 73/100 [00:02<00:01, 23.58it/s] 78%|#######8  | 78/100 [00:02<00:00, 27.85it/s] 82%|########2 | 82/100 [00:02<00:00, 29.98it/s] 86%|########6 | 86/100 [00:02<00:00, 30.64it/s] 90%|######### | 90/100 [00:03<00:00, 32.19it/s] 94%|#########3| 94/100 [00:03<00:00, 32.22it/s] 98%|#########8| 98/100 [00:03<00:00, 33.19it/s]100%|##########| 100/100 [00:03<00:00, 29.52it/s]
+Train Epoch 21
+{
+    "Cosine_Loss": 0.1674682978540659,
+    "L1_Loss": 0.014499416090548039,
+    "L2_Loss": 0.02996805677190423,
+    "Loss": 0.02996805677190423,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08126769120514837,
+    "Time_Data_Loading": 0.0077042023340861,
+    "Time_Epoch": 0.05654526551564534,
+    "Time_Log_Info": 6.817976633707682e-05,
+    "Time_Process_Batch": 0.0005017439524332682,
+    "Time_Train_Batch": 0.04788913726806641
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 21 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 34.20it/s]  8%|8         | 8/100 [00:00<00:03, 29.70it/s] 12%|#2        | 12/100 [00:00<00:02, 32.15it/s] 16%|#6        | 16/100 [00:00<00:02, 33.24it/s] 20%|##        | 20/100 [00:00<00:02, 34.67it/s] 24%|##4       | 24/100 [00:00<00:02, 33.02it/s] 28%|##8       | 28/100 [00:00<00:02, 33.27it/s] 32%|###2      | 32/100 [00:01<00:02, 30.16it/s] 36%|###6      | 36/100 [00:01<00:02, 25.35it/s] 40%|####      | 40/100 [00:01<00:02, 27.28it/s] 43%|####3     | 43/100 [00:01<00:02, 27.74it/s] 47%|####6     | 47/100 [00:01<00:01, 29.83it/s] 51%|#####1    | 51/100 [00:01<00:01, 28.01it/s] 54%|#####4    | 54/100 [00:01<00:01, 26.69it/s] 57%|#####6    | 57/100 [00:01<00:01, 26.52it/s] 60%|######    | 60/100 [00:02<00:01, 23.62it/s] 64%|######4   | 64/100 [00:02<00:01, 25.72it/s] 67%|######7   | 67/100 [00:02<00:01, 25.77it/s] 70%|#######   | 70/100 [00:02<00:01, 24.60it/s] 73%|#######3  | 73/100 [00:02<00:01, 22.84it/s] 76%|#######6  | 76/100 [00:02<00:01, 23.90it/s] 80%|########  | 80/100 [00:02<00:00, 26.81it/s] 83%|########2 | 83/100 [00:02<00:00, 27.36it/s] 86%|########6 | 86/100 [00:03<00:00, 26.36it/s] 89%|########9 | 89/100 [00:03<00:00, 26.47it/s] 92%|#########2| 92/100 [00:03<00:00, 23.66it/s] 95%|#########5| 95/100 [00:03<00:00, 24.98it/s] 99%|#########9| 99/100 [00:03<00:00, 27.44it/s]100%|##########| 100/100 [00:03<00:00, 27.38it/s]
+Train Epoch 22
+{
+    "Cosine_Loss": 0.1665408157557249,
+    "L1_Loss": 0.014231885895133018,
+    "L2_Loss": 0.029446918908506634,
+    "Loss": 0.029446918908506634,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.05887782168620788,
+    "Time_Data_Loading": 0.008938614527384441,
+    "Time_Epoch": 0.06091265281041463,
+    "Time_Log_Info": 6.45597775777181e-05,
+    "Time_Process_Batch": 0.0005496263504028321,
+    "Time_Train_Batch": 0.05100613832473755
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 22 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 33.85it/s]  8%|8         | 8/100 [00:00<00:02, 32.16it/s] 12%|#2        | 12/100 [00:00<00:02, 31.16it/s] 16%|#6        | 16/100 [00:00<00:02, 31.24it/s] 20%|##        | 20/100 [00:00<00:02, 32.31it/s] 24%|##4       | 24/100 [00:00<00:02, 32.73it/s] 28%|##8       | 28/100 [00:00<00:02, 32.52it/s] 32%|###2      | 32/100 [00:00<00:02, 33.00it/s] 36%|###6      | 36/100 [00:01<00:02, 29.77it/s] 40%|####      | 40/100 [00:01<00:01, 30.67it/s] 44%|####4     | 44/100 [00:01<00:01, 31.13it/s] 48%|####8     | 48/100 [00:01<00:01, 32.45it/s] 52%|#####2    | 52/100 [00:01<00:01, 32.70it/s] 56%|#####6    | 56/100 [00:01<00:01, 32.01it/s] 60%|######    | 60/100 [00:01<00:01, 30.08it/s] 64%|######4   | 64/100 [00:02<00:01, 26.12it/s] 67%|######7   | 67/100 [00:02<00:01, 25.29it/s] 70%|#######   | 70/100 [00:02<00:01, 25.87it/s] 73%|#######3  | 73/100 [00:02<00:01, 22.70it/s] 76%|#######6  | 76/100 [00:02<00:01, 23.74it/s] 79%|#######9  | 79/100 [00:02<00:00, 24.80it/s] 82%|########2 | 82/100 [00:02<00:00, 25.24it/s] 85%|########5 | 85/100 [00:02<00:00, 26.12it/s] 89%|########9 | 89/100 [00:03<00:00, 28.78it/s] 93%|#########3| 93/100 [00:03<00:00, 29.05it/s] 96%|#########6| 96/100 [00:03<00:00, 28.66it/s] 99%|#########9| 99/100 [00:03<00:00, 28.23it/s]100%|##########| 100/100 [00:03<00:00, 28.83it/s]
+Train Epoch 23
+{
+    "Cosine_Loss": 0.15834487631917,
+    "L1_Loss": 0.01409578675404191,
+    "L2_Loss": 0.029210149217396973,
+    "Loss": 0.029210149217396973,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.06903088294467125,
+    "Time_Data_Loading": 0.00854187806447347,
+    "Time_Epoch": 0.05790129105250041,
+    "Time_Log_Info": 7.265806198120117e-05,
+    "Time_Process_Batch": 0.0005278706550598145,
+    "Time_Train_Batch": 0.04832334915796916
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 23 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:03, 27.45it/s]  6%|6         | 6/100 [00:00<00:03, 24.81it/s] 10%|#         | 10/100 [00:00<00:03, 27.57it/s] 14%|#4        | 14/100 [00:00<00:02, 29.98it/s] 18%|#8        | 18/100 [00:00<00:02, 28.71it/s] 21%|##1       | 21/100 [00:00<00:02, 27.78it/s] 25%|##5       | 25/100 [00:00<00:02, 29.94it/s] 30%|###       | 30/100 [00:00<00:02, 34.45it/s] 35%|###5      | 35/100 [00:01<00:01, 38.09it/s] 39%|###9      | 39/100 [00:01<00:01, 38.02it/s] 43%|####3     | 43/100 [00:01<00:01, 38.25it/s] 48%|####8     | 48/100 [00:01<00:01, 39.13it/s] 52%|#####2    | 52/100 [00:01<00:01, 38.19it/s] 56%|#####6    | 56/100 [00:01<00:01, 36.88it/s] 60%|######    | 60/100 [00:01<00:01, 32.50it/s] 65%|######5   | 65/100 [00:01<00:00, 35.03it/s] 70%|#######   | 70/100 [00:02<00:00, 36.79it/s] 75%|#######5  | 75/100 [00:02<00:00, 39.11it/s] 79%|#######9  | 79/100 [00:02<00:00, 37.63it/s] 83%|########2 | 83/100 [00:02<00:00, 37.87it/s] 88%|########8 | 88/100 [00:02<00:00, 39.14it/s] 92%|#########2| 92/100 [00:02<00:00, 38.61it/s] 96%|#########6| 96/100 [00:02<00:00, 37.60it/s]100%|##########| 100/100 [00:02<00:00, 34.40it/s]100%|##########| 100/100 [00:02<00:00, 34.98it/s]
+Train Epoch 24
+{
+    "Cosine_Loss": 0.1600756473839283,
+    "L1_Loss": 0.014106682911515235,
+    "L2_Loss": 0.029251096490770578,
+    "Loss": 0.029251096490770578,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08485763805128954,
+    "Time_Data_Loading": 0.006337432066599528,
+    "Time_Epoch": 0.047762930393218994,
+    "Time_Log_Info": 5.026658376057943e-05,
+    "Time_Process_Batch": 0.00044509967168172203,
+    "Time_Train_Batch": 0.04060715436935425
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 24 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  3%|3         | 3/100 [00:00<00:03, 29.81it/s]  6%|6         | 6/100 [00:00<00:04, 22.81it/s]  9%|9         | 9/100 [00:00<00:04, 19.85it/s] 12%|#2        | 12/100 [00:00<00:04, 17.94it/s] 14%|#4        | 14/100 [00:00<00:04, 18.45it/s] 18%|#8        | 18/100 [00:00<00:03, 22.43it/s] 21%|##1       | 21/100 [00:00<00:03, 24.34it/s] 24%|##4       | 24/100 [00:01<00:02, 25.71it/s] 28%|##8       | 28/100 [00:01<00:02, 26.91it/s] 31%|###1      | 31/100 [00:01<00:02, 27.22it/s] 34%|###4      | 34/100 [00:01<00:02, 27.85it/s] 38%|###8      | 38/100 [00:01<00:02, 30.78it/s] 42%|####2     | 42/100 [00:01<00:01, 32.98it/s] 46%|####6     | 46/100 [00:01<00:01, 34.93it/s] 50%|#####     | 50/100 [00:01<00:01, 35.55it/s] 54%|#####4    | 54/100 [00:01<00:01, 32.59it/s] 58%|#####8    | 58/100 [00:02<00:01, 34.07it/s] 62%|######2   | 62/100 [00:02<00:01, 35.16it/s] 67%|######7   | 67/100 [00:02<00:00, 38.03it/s] 72%|#######2  | 72/100 [00:02<00:00, 39.90it/s] 77%|#######7  | 77/100 [00:02<00:00, 41.76it/s] 82%|########2 | 82/100 [00:02<00:00, 37.85it/s] 86%|########6 | 86/100 [00:02<00:00, 37.28it/s] 91%|#########1| 91/100 [00:02<00:00, 39.73it/s] 96%|#########6| 96/100 [00:03<00:00, 40.40it/s]100%|##########| 100/100 [00:03<00:00, 32.13it/s]
+Train Epoch 25
+{
+    "Cosine_Loss": 0.1551983232051134,
+    "L1_Loss": 0.013858121950179339,
+    "L2_Loss": 0.028707481157034635,
+    "Loss": 0.028707481157034635,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07456071510137008,
+    "Time_Data_Loading": 0.007233150800069173,
+    "Time_Epoch": 0.05191489060719808,
+    "Time_Log_Info": 5.7625770568847654e-05,
+    "Time_Process_Batch": 0.000421293576558431,
+    "Time_Train_Batch": 0.04390396277109782
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 25 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 42.54it/s] 10%|#         | 10/100 [00:00<00:02, 41.17it/s] 15%|#5        | 15/100 [00:00<00:01, 42.71it/s] 20%|##        | 20/100 [00:00<00:01, 42.90it/s] 25%|##5       | 25/100 [00:00<00:01, 41.76it/s] 30%|###       | 30/100 [00:00<00:01, 43.12it/s] 35%|###5      | 35/100 [00:00<00:01, 43.94it/s] 40%|####      | 40/100 [00:00<00:01, 44.66it/s] 45%|####5     | 45/100 [00:01<00:01, 43.69it/s] 50%|#####     | 50/100 [00:01<00:01, 44.33it/s] 55%|#####5    | 55/100 [00:01<00:01, 41.93it/s] 60%|######    | 60/100 [00:01<00:00, 42.70it/s] 65%|######5   | 65/100 [00:01<00:00, 43.18it/s] 70%|#######   | 70/100 [00:01<00:00, 43.43it/s] 75%|#######5  | 75/100 [00:01<00:00, 40.67it/s] 80%|########  | 80/100 [00:01<00:00, 42.11it/s] 85%|########5 | 85/100 [00:01<00:00, 42.57it/s] 90%|######### | 90/100 [00:02<00:00, 43.18it/s] 95%|#########5| 95/100 [00:02<00:00, 41.99it/s]100%|##########| 100/100 [00:02<00:00, 40.98it/s]100%|##########| 100/100 [00:02<00:00, 42.47it/s]
+Train Epoch 26
+{
+    "Cosine_Loss": 0.15331323273479938,
+    "L1_Loss": 0.013504721997305751,
+    "L2_Loss": 0.02794969156384468,
+    "Loss": 0.02794969156384468,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08303600534186444,
+    "Time_Data_Loading": 0.005499887466430664,
+    "Time_Epoch": 0.03932131926218669,
+    "Time_Log_Info": 4.632075627644857e-05,
+    "Time_Process_Batch": 0.00034981568654378256,
+    "Time_Train_Batch": 0.03318462371826172
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 26 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:01, 47.93it/s] 10%|#         | 10/100 [00:00<00:02, 44.96it/s] 15%|#5        | 15/100 [00:00<00:01, 45.26it/s] 20%|##        | 20/100 [00:00<00:01, 44.08it/s] 25%|##5       | 25/100 [00:00<00:01, 41.25it/s] 30%|###       | 30/100 [00:00<00:01, 37.66it/s] 34%|###4      | 34/100 [00:00<00:01, 34.86it/s] 38%|###8      | 38/100 [00:01<00:01, 31.82it/s] 42%|####2     | 42/100 [00:01<00:02, 28.60it/s] 45%|####5     | 45/100 [00:01<00:01, 27.71it/s] 49%|####9     | 49/100 [00:01<00:01, 30.20it/s] 54%|#####4    | 54/100 [00:01<00:01, 34.23it/s] 59%|#####8    | 59/100 [00:01<00:01, 36.76it/s] 63%|######3   | 63/100 [00:01<00:01, 36.97it/s] 68%|######8   | 68/100 [00:01<00:00, 38.62it/s] 73%|#######3  | 73/100 [00:02<00:00, 39.06it/s] 78%|#######8  | 78/100 [00:02<00:00, 40.18it/s] 83%|########2 | 83/100 [00:02<00:00, 34.50it/s] 87%|########7 | 87/100 [00:02<00:00, 33.42it/s] 91%|#########1| 91/100 [00:02<00:00, 34.44it/s] 96%|#########6| 96/100 [00:02<00:00, 38.13it/s]100%|##########| 100/100 [00:02<00:00, 38.11it/s]100%|##########| 100/100 [00:02<00:00, 36.26it/s]
+Train Epoch 27
+{
+    "Cosine_Loss": 0.15136870957911014,
+    "L1_Loss": 0.013676812266930937,
+    "L2_Loss": 0.02843781776726246,
+    "Loss": 0.02843781776726246,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.09057638363755359,
+    "Time_Data_Loading": 0.006440607706705729,
+    "Time_Epoch": 0.046023321151733396,
+    "Time_Log_Info": 5.9382120768229166e-05,
+    "Time_Process_Batch": 0.0005096673965454101,
+    "Time_Train_Batch": 0.03874193827311198
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 27 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 45.37it/s] 10%|#         | 10/100 [00:00<00:02, 32.86it/s] 14%|#4        | 14/100 [00:00<00:02, 34.46it/s] 18%|#8        | 18/100 [00:00<00:02, 35.73it/s] 23%|##3       | 23/100 [00:00<00:02, 37.52it/s] 28%|##8       | 28/100 [00:00<00:01, 40.56it/s] 33%|###3      | 33/100 [00:00<00:01, 42.34it/s] 38%|###8      | 38/100 [00:01<00:01, 37.56it/s] 42%|####2     | 42/100 [00:01<00:01, 36.07it/s] 46%|####6     | 46/100 [00:01<00:01, 35.12it/s] 50%|#####     | 50/100 [00:01<00:01, 35.60it/s] 54%|#####4    | 54/100 [00:01<00:01, 34.52it/s] 59%|#####8    | 59/100 [00:01<00:01, 36.61it/s] 64%|######4   | 64/100 [00:01<00:00, 38.36it/s] 69%|######9   | 69/100 [00:01<00:00, 39.80it/s] 74%|#######4  | 74/100 [00:01<00:00, 39.70it/s] 78%|#######8  | 78/100 [00:02<00:00, 37.12it/s] 83%|########2 | 83/100 [00:02<00:00, 38.76it/s] 88%|########8 | 88/100 [00:02<00:00, 40.85it/s] 93%|#########3| 93/100 [00:02<00:00, 42.91it/s] 98%|#########8| 98/100 [00:02<00:00, 42.96it/s]100%|##########| 100/100 [00:02<00:00, 38.78it/s]
+Train Epoch 28
+{
+    "Cosine_Loss": 0.15316794760525226,
+    "L1_Loss": 0.013486204668879509,
+    "L2_Loss": 0.027940112240612505,
+    "Loss": 0.027940112240612505,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08866318287556169,
+    "Time_Data_Loading": 0.006519007682800293,
+    "Time_Epoch": 0.04300620555877686,
+    "Time_Log_Info": 5.772113800048828e-05,
+    "Time_Process_Batch": 0.00038184722264607746,
+    "Time_Train_Batch": 0.0358244260152181
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 28 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 42.43it/s] 10%|#         | 10/100 [00:00<00:01, 45.81it/s] 15%|#5        | 15/100 [00:00<00:01, 46.41it/s] 20%|##        | 20/100 [00:00<00:01, 46.02it/s] 25%|##5       | 25/100 [00:00<00:01, 46.19it/s] 30%|###       | 30/100 [00:00<00:01, 46.23it/s] 35%|###5      | 35/100 [00:00<00:01, 45.94it/s] 40%|####      | 40/100 [00:00<00:01, 46.41it/s] 45%|####5     | 45/100 [00:00<00:01, 46.52it/s] 50%|#####     | 50/100 [00:01<00:01, 46.44it/s] 55%|#####5    | 55/100 [00:01<00:00, 47.11it/s] 60%|######    | 60/100 [00:01<00:00, 46.13it/s] 65%|######5   | 65/100 [00:01<00:00, 46.68it/s] 70%|#######   | 70/100 [00:01<00:00, 46.46it/s] 75%|#######5  | 75/100 [00:01<00:00, 45.29it/s] 80%|########  | 80/100 [00:01<00:00, 45.07it/s] 85%|########5 | 85/100 [00:01<00:00, 45.84it/s] 90%|######### | 90/100 [00:01<00:00, 45.69it/s] 95%|#########5| 95/100 [00:02<00:00, 45.96it/s]100%|##########| 100/100 [00:02<00:00, 46.17it/s]100%|##########| 100/100 [00:02<00:00, 46.06it/s]
+Train Epoch 29
+{
+    "Cosine_Loss": 0.15324901841580868,
+    "L1_Loss": 0.01329842527396977,
+    "L2_Loss": 0.027570604011416436,
+    "Loss": 0.027570604011416436,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08245119010054623,
+    "Time_Data_Loading": 0.004901520411173503,
+    "Time_Epoch": 0.03627444505691528,
+    "Time_Log_Info": 4.049936930338542e-05,
+    "Time_Process_Batch": 0.00031025012334187825,
+    "Time_Train_Batch": 0.03079436222712199
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 29 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 40.63it/s] 10%|#         | 10/100 [00:00<00:02, 40.28it/s] 15%|#5        | 15/100 [00:00<00:02, 39.82it/s] 20%|##        | 20/100 [00:00<00:01, 40.55it/s] 25%|##5       | 25/100 [00:00<00:01, 41.19it/s] 30%|###       | 30/100 [00:00<00:01, 41.94it/s] 35%|###5      | 35/100 [00:00<00:01, 41.91it/s] 40%|####      | 40/100 [00:00<00:01, 43.29it/s] 45%|####5     | 45/100 [00:01<00:01, 44.43it/s] 50%|#####     | 50/100 [00:01<00:01, 45.29it/s] 55%|#####5    | 55/100 [00:01<00:00, 45.26it/s] 60%|######    | 60/100 [00:01<00:00, 45.26it/s] 65%|######5   | 65/100 [00:01<00:00, 44.07it/s] 70%|#######   | 70/100 [00:01<00:00, 38.74it/s] 74%|#######4  | 74/100 [00:01<00:00, 36.95it/s] 78%|#######8  | 78/100 [00:01<00:00, 36.35it/s] 83%|########2 | 83/100 [00:02<00:00, 38.38it/s] 88%|########8 | 88/100 [00:02<00:00, 39.87it/s] 93%|#########3| 93/100 [00:02<00:00, 41.31it/s] 98%|#########8| 98/100 [00:02<00:00, 41.44it/s]100%|##########| 100/100 [00:02<00:00, 41.28it/s]
+Train Epoch 30
+{
+    "Cosine_Loss": 0.14978297911584376,
+    "L1_Loss": 0.013127371119335294,
+    "L2_Loss": 0.027263546269387005,
+    "Loss": 0.027263546269387005,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.098520230498616,
+    "Time_Data_Loading": 0.0057209253311157225,
+    "Time_Epoch": 0.040429373582204185,
+    "Time_Log_Info": 4.829168319702149e-05,
+    "Time_Process_Batch": 0.0003782312075297038,
+    "Time_Train_Batch": 0.03404206037521362
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 30 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 44.98it/s] 10%|#         | 10/100 [00:00<00:01, 46.24it/s] 15%|#5        | 15/100 [00:00<00:01, 43.89it/s] 20%|##        | 20/100 [00:00<00:01, 41.30it/s] 25%|##5       | 25/100 [00:00<00:01, 42.06it/s] 30%|###       | 30/100 [00:00<00:01, 43.35it/s] 35%|###5      | 35/100 [00:00<00:01, 44.55it/s] 40%|####      | 40/100 [00:00<00:01, 41.40it/s] 45%|####5     | 45/100 [00:01<00:01, 42.73it/s] 50%|#####     | 50/100 [00:01<00:01, 42.59it/s] 55%|#####5    | 55/100 [00:01<00:01, 42.91it/s] 60%|######    | 60/100 [00:01<00:00, 42.07it/s] 65%|######5   | 65/100 [00:01<00:00, 42.14it/s] 70%|#######   | 70/100 [00:01<00:00, 41.89it/s] 75%|#######5  | 75/100 [00:01<00:00, 43.10it/s] 80%|########  | 80/100 [00:01<00:00, 43.98it/s] 85%|########5 | 85/100 [00:01<00:00, 44.34it/s] 90%|######### | 90/100 [00:02<00:00, 43.81it/s] 95%|#########5| 95/100 [00:02<00:00, 43.87it/s]100%|##########| 100/100 [00:02<00:00, 44.19it/s]100%|##########| 100/100 [00:02<00:00, 43.23it/s]
+Train Epoch 31
+{
+    "Cosine_Loss": 0.14938689045608045,
+    "L1_Loss": 0.01304810343310237,
+    "L2_Loss": 0.027051699925214053,
+    "Loss": 0.027051699925214053,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08971506289497483,
+    "Time_Data_Loading": 0.005220528443654378,
+    "Time_Epoch": 0.03859157562255859,
+    "Time_Log_Info": 4.734595616658529e-05,
+    "Time_Process_Batch": 0.0003578782081604004,
+    "Time_Train_Batch": 0.032761700948079425
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 31 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 38.99it/s]  8%|8         | 8/100 [00:00<00:03, 27.34it/s] 12%|#2        | 12/100 [00:00<00:02, 31.36it/s] 17%|#7        | 17/100 [00:00<00:02, 35.43it/s] 22%|##2       | 22/100 [00:00<00:02, 38.20it/s] 27%|##7       | 27/100 [00:00<00:01, 39.67it/s] 32%|###2      | 32/100 [00:00<00:01, 42.28it/s] 37%|###7      | 37/100 [00:00<00:01, 44.28it/s] 42%|####2     | 42/100 [00:01<00:01, 43.78it/s] 47%|####6     | 47/100 [00:01<00:01, 43.85it/s] 52%|#####2    | 52/100 [00:01<00:01, 36.99it/s] 56%|#####6    | 56/100 [00:01<00:01, 34.99it/s] 60%|######    | 60/100 [00:01<00:01, 33.34it/s] 64%|######4   | 64/100 [00:01<00:01, 32.37it/s] 69%|######9   | 69/100 [00:01<00:00, 36.10it/s] 74%|#######4  | 74/100 [00:01<00:00, 38.77it/s] 79%|#######9  | 79/100 [00:02<00:00, 40.34it/s] 84%|########4 | 84/100 [00:02<00:00, 42.74it/s] 89%|########9 | 89/100 [00:02<00:00, 43.71it/s] 94%|#########3| 94/100 [00:02<00:00, 44.20it/s] 99%|#########9| 99/100 [00:02<00:00, 45.08it/s]100%|##########| 100/100 [00:02<00:00, 39.56it/s]
+Train Epoch 32
+{
+    "Cosine_Loss": 0.14683507956564426,
+    "L1_Loss": 0.012858019787818193,
+    "L2_Loss": 0.026687911581248044,
+    "Loss": 0.026687911581248044,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07284112029683457,
+    "Time_Data_Loading": 0.005602614084879557,
+    "Time_Epoch": 0.04219182332356771,
+    "Time_Log_Info": 4.354715347290039e-05,
+    "Time_Process_Batch": 0.000393215815226237,
+    "Time_Train_Batch": 0.03593478202819824
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 32 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 43.37it/s] 10%|#         | 10/100 [00:00<00:02, 43.81it/s] 15%|#5        | 15/100 [00:00<00:01, 45.20it/s] 20%|##        | 20/100 [00:00<00:01, 41.16it/s] 25%|##5       | 25/100 [00:00<00:01, 42.68it/s] 30%|###       | 30/100 [00:00<00:01, 43.94it/s] 35%|###5      | 35/100 [00:00<00:01, 44.87it/s] 40%|####      | 40/100 [00:00<00:01, 45.68it/s] 45%|####5     | 45/100 [00:01<00:01, 43.75it/s] 50%|#####     | 50/100 [00:01<00:01, 43.79it/s] 55%|#####5    | 55/100 [00:01<00:01, 44.12it/s] 60%|######    | 60/100 [00:01<00:00, 44.76it/s] 65%|######5   | 65/100 [00:01<00:00, 43.84it/s] 70%|#######   | 70/100 [00:01<00:00, 43.25it/s] 75%|#######5  | 75/100 [00:01<00:00, 42.83it/s] 80%|########  | 80/100 [00:01<00:00, 44.05it/s] 85%|########5 | 85/100 [00:01<00:00, 44.66it/s] 90%|######### | 90/100 [00:02<00:00, 44.94it/s] 95%|#########5| 95/100 [00:02<00:00, 45.71it/s]100%|##########| 100/100 [00:02<00:00, 44.69it/s]100%|##########| 100/100 [00:02<00:00, 44.15it/s]
+Train Epoch 33
+{
+    "Cosine_Loss": 0.14862147063016892,
+    "L1_Loss": 0.012786341616883874,
+    "L2_Loss": 0.026543582435697318,
+    "Loss": 0.026543582435697318,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08247267037886559,
+    "Time_Data_Loading": 0.005398742357889811,
+    "Time_Epoch": 0.03780957857767741,
+    "Time_Log_Info": 4.392862319946289e-05,
+    "Time_Process_Batch": 0.0003335992495218913,
+    "Time_Train_Batch": 0.03182193835576375
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 33 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 43.22it/s] 10%|#         | 10/100 [00:00<00:02, 41.50it/s] 15%|#5        | 15/100 [00:00<00:02, 41.63it/s] 20%|##        | 20/100 [00:00<00:01, 42.01it/s] 25%|##5       | 25/100 [00:00<00:01, 42.30it/s] 30%|###       | 30/100 [00:00<00:01, 43.93it/s] 35%|###5      | 35/100 [00:00<00:01, 45.60it/s] 40%|####      | 40/100 [00:00<00:01, 46.14it/s] 45%|####5     | 45/100 [00:01<00:01, 45.35it/s] 50%|#####     | 50/100 [00:01<00:01, 46.18it/s] 55%|#####5    | 55/100 [00:01<00:01, 38.68it/s] 60%|######    | 60/100 [00:01<00:01, 35.57it/s] 65%|######5   | 65/100 [00:01<00:00, 37.92it/s] 70%|#######   | 70/100 [00:01<00:00, 39.90it/s] 75%|#######5  | 75/100 [00:01<00:00, 41.32it/s] 80%|########  | 80/100 [00:01<00:00, 41.66it/s] 85%|########5 | 85/100 [00:02<00:00, 42.12it/s] 90%|######### | 90/100 [00:02<00:00, 43.37it/s] 95%|#########5| 95/100 [00:02<00:00, 44.01it/s]100%|##########| 100/100 [00:02<00:00, 44.14it/s]100%|##########| 100/100 [00:02<00:00, 42.32it/s]
+Train Epoch 34
+{
+    "Cosine_Loss": 0.14267018429934977,
+    "L1_Loss": 0.012593538132496179,
+    "L2_Loss": 0.026150536807253957,
+    "Loss": 0.026150536807253957,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.07028478249408181,
+    "Time_Data_Loading": 0.005634415149688721,
+    "Time_Epoch": 0.03943964640299479,
+    "Time_Log_Info": 4.857778549194336e-05,
+    "Time_Process_Batch": 0.00034482479095458983,
+    "Time_Train_Batch": 0.03319991032282511
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 34 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 36.61it/s]  9%|9         | 9/100 [00:00<00:02, 40.89it/s] 14%|#4        | 14/100 [00:00<00:01, 43.39it/s] 19%|#9        | 19/100 [00:00<00:01, 45.22it/s] 24%|##4       | 24/100 [00:00<00:01, 45.38it/s] 29%|##9       | 29/100 [00:00<00:01, 46.30it/s] 34%|###4      | 34/100 [00:00<00:01, 47.17it/s] 39%|###9      | 39/100 [00:00<00:01, 47.02it/s] 44%|####4     | 44/100 [00:00<00:01, 45.35it/s] 49%|####9     | 49/100 [00:01<00:01, 42.47it/s] 54%|#####4    | 54/100 [00:01<00:01, 43.60it/s] 60%|######    | 60/100 [00:01<00:00, 45.56it/s] 65%|######5   | 65/100 [00:01<00:00, 46.33it/s] 70%|#######   | 70/100 [00:01<00:00, 45.12it/s] 75%|#######5  | 75/100 [00:01<00:00, 45.53it/s] 80%|########  | 80/100 [00:01<00:00, 44.29it/s] 85%|########5 | 85/100 [00:01<00:00, 41.67it/s] 90%|######### | 90/100 [00:02<00:00, 43.65it/s] 95%|#########5| 95/100 [00:02<00:00, 43.81it/s]100%|##########| 100/100 [00:02<00:00, 45.00it/s]100%|##########| 100/100 [00:02<00:00, 44.57it/s]
+Train Epoch 35
+{
+    "Cosine_Loss": 0.14541309513151646,
+    "L1_Loss": 0.012616440546698868,
+    "L2_Loss": 0.026181040750816464,
+    "Loss": 0.026181040750816464,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.08478714906547793,
+    "Time_Data_Loading": 0.0056561589241027836,
+    "Time_Epoch": 0.03743465344111125,
+    "Time_Log_Info": 4.45246696472168e-05,
+    "Time_Process_Batch": 0.00037671724955240884,
+    "Time_Train_Batch": 0.031171234448750813
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 35 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 42.07it/s] 10%|#         | 10/100 [00:00<00:02, 43.81it/s] 15%|#5        | 15/100 [00:00<00:01, 44.20it/s] 20%|##        | 20/100 [00:00<00:01, 44.63it/s] 25%|##5       | 25/100 [00:00<00:01, 44.06it/s] 30%|###       | 30/100 [00:00<00:01, 44.35it/s] 35%|###5      | 35/100 [00:00<00:01, 42.42it/s] 40%|####      | 40/100 [00:00<00:01, 43.46it/s] 45%|####5     | 45/100 [00:01<00:01, 43.58it/s] 50%|#####     | 50/100 [00:01<00:01, 44.57it/s] 55%|#####5    | 55/100 [00:01<00:01, 44.62it/s] 60%|######    | 60/100 [00:01<00:00, 45.11it/s] 65%|######5   | 65/100 [00:01<00:00, 46.13it/s] 70%|#######   | 70/100 [00:01<00:00, 45.19it/s] 75%|#######5  | 75/100 [00:01<00:00, 44.69it/s] 80%|########  | 80/100 [00:01<00:00, 44.35it/s] 85%|########5 | 85/100 [00:01<00:00, 45.06it/s] 90%|######### | 90/100 [00:02<00:00, 45.43it/s] 95%|#########5| 95/100 [00:02<00:00, 44.92it/s]100%|##########| 100/100 [00:02<00:00, 45.50it/s]100%|##########| 100/100 [00:02<00:00, 44.62it/s]
+Train Epoch 36
+{
+    "Cosine_Loss": 0.1440461404621601,
+    "L1_Loss": 0.012561510866507888,
+    "L2_Loss": 0.026103395596146585,
+    "Loss": 0.026103395596146585,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.11511043132476516,
+    "Time_Data_Loading": 0.00559005339940389,
+    "Time_Epoch": 0.03737809260686239,
+    "Time_Log_Info": 4.1929880777994793e-05,
+    "Time_Process_Batch": 0.00035990476608276366,
+    "Time_Train_Batch": 0.031219732761383057
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 36 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 35.37it/s]  8%|8         | 8/100 [00:00<00:02, 37.62it/s] 12%|#2        | 12/100 [00:00<00:02, 38.22it/s] 16%|#6        | 16/100 [00:00<00:02, 37.24it/s] 21%|##1       | 21/100 [00:00<00:02, 39.20it/s] 26%|##6       | 26/100 [00:00<00:01, 40.08it/s] 31%|###1      | 31/100 [00:00<00:01, 41.80it/s] 36%|###6      | 36/100 [00:00<00:01, 43.90it/s] 41%|####1     | 41/100 [00:00<00:01, 44.54it/s] 46%|####6     | 46/100 [00:01<00:01, 44.33it/s] 51%|#####1    | 51/100 [00:01<00:01, 44.98it/s] 56%|#####6    | 56/100 [00:01<00:00, 44.25it/s] 61%|######1   | 61/100 [00:01<00:00, 45.05it/s] 66%|######6   | 66/100 [00:01<00:00, 44.88it/s] 71%|#######1  | 71/100 [00:01<00:00, 45.64it/s] 76%|#######6  | 76/100 [00:01<00:00, 46.19it/s] 81%|########1 | 81/100 [00:01<00:00, 46.23it/s] 86%|########6 | 86/100 [00:01<00:00, 46.43it/s] 91%|#########1| 91/100 [00:02<00:00, 46.12it/s] 96%|#########6| 96/100 [00:02<00:00, 46.96it/s]100%|##########| 100/100 [00:02<00:00, 43.99it/s]
+Train Epoch 37
+{
+    "Cosine_Loss": 0.14231868512928486,
+    "L1_Loss": 0.012776399096474052,
+    "L2_Loss": 0.02658937101252377,
+    "Loss": 0.02658937101252377,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.1081350316003136,
+    "Time_Data_Loading": 0.005885128180185954,
+    "Time_Epoch": 0.03792848587036133,
+    "Time_Log_Info": 4.208087921142578e-05,
+    "Time_Process_Batch": 0.0003628651301066081,
+    "Time_Train_Batch": 0.031461087862650554
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 37 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 39.42it/s]  9%|9         | 9/100 [00:00<00:02, 42.07it/s] 14%|#4        | 14/100 [00:00<00:01, 44.59it/s] 19%|#9        | 19/100 [00:00<00:01, 44.96it/s] 24%|##4       | 24/100 [00:00<00:01, 45.30it/s] 29%|##9       | 29/100 [00:00<00:01, 45.28it/s] 34%|###4      | 34/100 [00:00<00:01, 45.68it/s] 39%|###9      | 39/100 [00:00<00:01, 46.03it/s] 44%|####4     | 44/100 [00:00<00:01, 46.76it/s] 49%|####9     | 49/100 [00:01<00:01, 46.93it/s] 54%|#####4    | 54/100 [00:01<00:00, 46.77it/s] 59%|#####8    | 59/100 [00:01<00:00, 46.96it/s] 64%|######4   | 64/100 [00:01<00:00, 46.70it/s] 69%|######9   | 69/100 [00:01<00:00, 46.32it/s] 74%|#######4  | 74/100 [00:01<00:00, 44.94it/s] 79%|#######9  | 79/100 [00:01<00:00, 45.00it/s] 84%|########4 | 84/100 [00:01<00:00, 44.48it/s] 89%|########9 | 89/100 [00:01<00:00, 44.54it/s] 94%|#########3| 94/100 [00:02<00:00, 44.95it/s] 99%|#########9| 99/100 [00:02<00:00, 44.12it/s]100%|##########| 100/100 [00:02<00:00, 45.17it/s]
+Train Epoch 38
+{
+    "Cosine_Loss": 0.14174242660403252,
+    "L1_Loss": 0.012397757838480175,
+    "L2_Loss": 0.025759718092158438,
+    "Loss": 0.025759718092158438,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.10986927869866121,
+    "Time_Data_Loading": 0.0058043559392293295,
+    "Time_Epoch": 0.037009068330128986,
+    "Time_Log_Info": 4.021326700846354e-05,
+    "Time_Process_Batch": 0.0003494739532470703,
+    "Time_Train_Batch": 0.030560084184010825
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 38 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 41.51it/s] 10%|#         | 10/100 [00:00<00:02, 43.26it/s] 15%|#5        | 15/100 [00:00<00:01, 44.96it/s] 20%|##        | 20/100 [00:00<00:01, 45.31it/s] 25%|##5       | 25/100 [00:00<00:01, 44.82it/s] 30%|###       | 30/100 [00:00<00:01, 45.67it/s] 35%|###5      | 35/100 [00:00<00:01, 44.61it/s] 40%|####      | 40/100 [00:00<00:01, 44.51it/s] 45%|####5     | 45/100 [00:01<00:01, 44.81it/s] 50%|#####     | 50/100 [00:01<00:01, 45.16it/s] 55%|#####5    | 55/100 [00:01<00:01, 44.28it/s] 60%|######    | 60/100 [00:01<00:00, 44.00it/s] 65%|######5   | 65/100 [00:01<00:00, 44.68it/s] 70%|#######   | 70/100 [00:01<00:00, 45.60it/s] 75%|#######5  | 75/100 [00:01<00:00, 45.62it/s] 80%|########  | 80/100 [00:01<00:00, 45.31it/s] 85%|########5 | 85/100 [00:01<00:00, 45.28it/s] 90%|######### | 90/100 [00:01<00:00, 45.85it/s] 95%|#########5| 95/100 [00:02<00:00, 46.68it/s]100%|##########| 100/100 [00:02<00:00, 47.18it/s]100%|##########| 100/100 [00:02<00:00, 45.34it/s]
+Train Epoch 39
+{
+    "Cosine_Loss": 0.1430810409039259,
+    "L1_Loss": 0.012459726738743484,
+    "L2_Loss": 0.02589093243703246,
+    "Loss": 0.02589093243703246,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.09082885818282194,
+    "Time_Data_Loading": 0.005560632546742757,
+    "Time_Epoch": 0.03691568374633789,
+    "Time_Log_Info": 4.128615061442057e-05,
+    "Time_Process_Batch": 0.0003606716791788737,
+    "Time_Train_Batch": 0.030645449956258137
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 39 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 36.11it/s]  9%|9         | 9/100 [00:00<00:02, 40.75it/s] 14%|#4        | 14/100 [00:00<00:02, 42.17it/s] 19%|#9        | 19/100 [00:00<00:01, 43.71it/s] 24%|##4       | 24/100 [00:00<00:01, 44.69it/s] 29%|##9       | 29/100 [00:00<00:01, 45.18it/s] 34%|###4      | 34/100 [00:00<00:01, 44.29it/s] 39%|###9      | 39/100 [00:00<00:01, 45.35it/s] 44%|####4     | 44/100 [00:01<00:01, 44.47it/s] 49%|####9     | 49/100 [00:01<00:01, 43.97it/s] 54%|#####4    | 54/100 [00:01<00:01, 43.39it/s] 59%|#####8    | 59/100 [00:01<00:00, 44.43it/s] 64%|######4   | 64/100 [00:01<00:00, 44.66it/s] 69%|######9   | 69/100 [00:01<00:00, 44.44it/s] 74%|#######4  | 74/100 [00:01<00:00, 45.74it/s] 79%|#######9  | 79/100 [00:01<00:00, 45.69it/s] 84%|########4 | 84/100 [00:01<00:00, 45.07it/s] 89%|########9 | 89/100 [00:02<00:00, 44.82it/s] 94%|#########3| 94/100 [00:02<00:00, 45.85it/s] 99%|#########9| 99/100 [00:02<00:00, 44.97it/s]100%|##########| 100/100 [00:02<00:00, 44.43it/s]
+Train Epoch 40
+{
+    "Cosine_Loss": 0.14063969545066357,
+    "L1_Loss": 0.012294812258332968,
+    "L2_Loss": 0.025594344837591054,
+    "Loss": 0.025594344837591054,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.09860162374070569,
+    "Time_Data_Loading": 0.005723059177398682,
+    "Time_Epoch": 0.03758338689804077,
+    "Time_Log_Info": 5.222956339518229e-05,
+    "Time_Process_Batch": 0.0003453373908996582,
+    "Time_Train_Batch": 0.031211658318837484
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 40 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 38.47it/s]  9%|9         | 9/100 [00:00<00:02, 43.91it/s] 14%|#4        | 14/100 [00:00<00:01, 43.99it/s] 19%|#9        | 19/100 [00:00<00:01, 43.85it/s] 24%|##4       | 24/100 [00:00<00:01, 45.54it/s] 29%|##9       | 29/100 [00:00<00:01, 44.64it/s] 34%|###4      | 34/100 [00:00<00:01, 45.33it/s] 39%|###9      | 39/100 [00:00<00:01, 46.06it/s] 44%|####4     | 44/100 [00:00<00:01, 46.98it/s] 49%|####9     | 49/100 [00:01<00:01, 47.27it/s] 54%|#####4    | 54/100 [00:01<00:00, 46.32it/s] 59%|#####8    | 59/100 [00:01<00:00, 45.74it/s] 64%|######4   | 64/100 [00:01<00:00, 46.13it/s] 69%|######9   | 69/100 [00:01<00:00, 45.87it/s] 74%|#######4  | 74/100 [00:01<00:00, 46.81it/s] 79%|#######9  | 79/100 [00:01<00:00, 45.86it/s] 84%|########4 | 84/100 [00:01<00:00, 46.60it/s] 89%|########9 | 89/100 [00:01<00:00, 46.32it/s] 94%|#########3| 94/100 [00:02<00:00, 46.84it/s] 99%|#########9| 99/100 [00:02<00:00, 47.30it/s]100%|##########| 100/100 [00:02<00:00, 46.00it/s]
+Train Epoch 41
+{
+    "Cosine_Loss": 0.14134075112640856,
+    "L1_Loss": 0.012338664988055826,
+    "L2_Loss": 0.025640475247055292,
+    "Loss": 0.025640475247055292,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.10602051249076794,
+    "Time_Data_Loading": 0.005474607149759929,
+    "Time_Epoch": 0.03626617193222046,
+    "Time_Log_Info": 4.503726959228516e-05,
+    "Time_Process_Batch": 0.000373387336730957,
+    "Time_Train_Batch": 0.030209632714589436
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 41 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 38.02it/s]  9%|9         | 9/100 [00:00<00:02, 44.35it/s] 14%|#4        | 14/100 [00:00<00:01, 45.80it/s] 19%|#9        | 19/100 [00:00<00:01, 46.22it/s] 24%|##4       | 24/100 [00:00<00:01, 46.68it/s] 29%|##9       | 29/100 [00:00<00:01, 46.77it/s] 34%|###4      | 34/100 [00:00<00:01, 46.42it/s] 39%|###9      | 39/100 [00:00<00:01, 47.13it/s] 44%|####4     | 44/100 [00:00<00:01, 45.73it/s] 49%|####9     | 49/100 [00:01<00:01, 45.28it/s] 54%|#####4    | 54/100 [00:01<00:01, 44.97it/s] 59%|#####8    | 59/100 [00:01<00:00, 45.20it/s] 64%|######4   | 64/100 [00:01<00:00, 46.02it/s] 69%|######9   | 69/100 [00:01<00:00, 45.58it/s] 74%|#######4  | 74/100 [00:01<00:00, 45.93it/s] 79%|#######9  | 79/100 [00:01<00:00, 45.48it/s] 84%|########4 | 84/100 [00:01<00:00, 46.44it/s] 89%|########9 | 89/100 [00:01<00:00, 45.41it/s] 94%|#########3| 94/100 [00:02<00:00, 42.67it/s] 99%|#########9| 99/100 [00:02<00:00, 41.14it/s]100%|##########| 100/100 [00:02<00:00, 44.64it/s]
+Train Epoch 42
+{
+    "Cosine_Loss": 0.1417675518989563,
+    "L1_Loss": 0.012395968432538212,
+    "L2_Loss": 0.025840424755588173,
+    "Loss": 0.025840424755588173,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.14507921156442535,
+    "Time_Data_Loading": 0.005502859751383464,
+    "Time_Epoch": 0.03738507032394409,
+    "Time_Log_Info": 4.549026489257813e-05,
+    "Time_Process_Batch": 0.00041622320810953776,
+    "Time_Train_Batch": 0.03123133977254232
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 42 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 43.17it/s] 10%|#         | 10/100 [00:00<00:01, 45.50it/s] 15%|#5        | 15/100 [00:00<00:01, 45.70it/s] 20%|##        | 20/100 [00:00<00:01, 46.56it/s] 25%|##5       | 25/100 [00:00<00:01, 45.87it/s] 30%|###       | 30/100 [00:00<00:01, 44.67it/s] 35%|###5      | 35/100 [00:00<00:01, 44.49it/s] 40%|####      | 40/100 [00:00<00:01, 45.47it/s] 45%|####5     | 45/100 [00:00<00:01, 45.66it/s] 50%|#####     | 50/100 [00:01<00:01, 45.28it/s] 55%|#####5    | 55/100 [00:01<00:00, 45.75it/s] 60%|######    | 60/100 [00:01<00:00, 45.99it/s] 65%|######5   | 65/100 [00:01<00:00, 46.93it/s] 70%|#######   | 70/100 [00:01<00:00, 46.94it/s] 75%|#######5  | 75/100 [00:01<00:00, 46.36it/s] 80%|########  | 80/100 [00:01<00:00, 45.64it/s] 85%|########5 | 85/100 [00:01<00:00, 45.94it/s] 90%|######### | 90/100 [00:01<00:00, 46.16it/s] 95%|#########5| 95/100 [00:02<00:00, 46.13it/s]100%|##########| 100/100 [00:02<00:00, 45.77it/s]100%|##########| 100/100 [00:02<00:00, 45.78it/s]
+Train Epoch 43
+{
+    "Cosine_Loss": 0.1424892071634531,
+    "L1_Loss": 0.012366755898110569,
+    "L2_Loss": 0.025773598095402122,
+    "Loss": 0.025773598095402122,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.13331275687813104,
+    "Time_Data_Loading": 0.005674107869466146,
+    "Time_Epoch": 0.0364455779393514,
+    "Time_Log_Info": 4.373788833618164e-05,
+    "Time_Process_Batch": 0.0003490885098775228,
+    "Time_Train_Batch": 0.03019239902496338
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 43 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 39.95it/s]  9%|9         | 9/100 [00:00<00:02, 43.48it/s] 14%|#4        | 14/100 [00:00<00:01, 44.67it/s] 19%|#9        | 19/100 [00:00<00:01, 45.71it/s] 24%|##4       | 24/100 [00:00<00:01, 45.58it/s] 29%|##9       | 29/100 [00:00<00:01, 45.38it/s] 34%|###4      | 34/100 [00:00<00:01, 46.45it/s] 39%|###9      | 39/100 [00:00<00:01, 46.22it/s] 44%|####4     | 44/100 [00:00<00:01, 45.32it/s] 49%|####9     | 49/100 [00:01<00:01, 46.31it/s] 54%|#####4    | 54/100 [00:01<00:00, 46.93it/s] 59%|#####8    | 59/100 [00:01<00:00, 47.01it/s] 64%|######4   | 64/100 [00:01<00:00, 46.95it/s] 69%|######9   | 69/100 [00:01<00:00, 47.06it/s] 74%|#######4  | 74/100 [00:01<00:00, 45.95it/s] 79%|#######9  | 79/100 [00:01<00:00, 46.85it/s] 84%|########4 | 84/100 [00:01<00:00, 46.05it/s] 89%|########9 | 89/100 [00:01<00:00, 46.69it/s] 94%|#########3| 94/100 [00:02<00:00, 46.11it/s] 99%|#########9| 99/100 [00:02<00:00, 46.36it/s]100%|##########| 100/100 [00:02<00:00, 46.08it/s]
+Train Epoch 44
+{
+    "Cosine_Loss": 0.1378332633525133,
+    "L1_Loss": 0.012062545916996896,
+    "L2_Loss": 0.025092669920995833,
+    "Loss": 0.025092669920995833,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.11223133281306218,
+    "Time_Data_Loading": 0.005523467063903808,
+    "Time_Epoch": 0.03622982899347941,
+    "Time_Log_Info": 4.189809163411458e-05,
+    "Time_Process_Batch": 0.0003446380297342936,
+    "Time_Train_Batch": 0.030126094818115234
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 44 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 42.62it/s] 10%|#         | 10/100 [00:00<00:02, 44.92it/s] 15%|#5        | 15/100 [00:00<00:01, 44.82it/s] 20%|##        | 20/100 [00:00<00:01, 43.86it/s] 25%|##5       | 25/100 [00:00<00:01, 44.00it/s] 30%|###       | 30/100 [00:00<00:01, 44.34it/s] 35%|###5      | 35/100 [00:00<00:01, 43.58it/s] 40%|####      | 40/100 [00:00<00:01, 45.31it/s] 45%|####5     | 45/100 [00:01<00:01, 45.97it/s] 50%|#####     | 50/100 [00:01<00:01, 46.67it/s] 55%|#####5    | 55/100 [00:01<00:00, 46.65it/s] 60%|######    | 60/100 [00:01<00:00, 46.37it/s] 65%|######5   | 65/100 [00:01<00:00, 46.81it/s] 70%|#######   | 70/100 [00:01<00:00, 46.58it/s] 75%|#######5  | 75/100 [00:01<00:00, 46.50it/s] 80%|########  | 80/100 [00:01<00:00, 46.91it/s] 85%|########5 | 85/100 [00:01<00:00, 46.35it/s] 90%|######### | 90/100 [00:01<00:00, 47.03it/s] 95%|#########5| 95/100 [00:02<00:00, 46.76it/s]100%|##########| 100/100 [00:02<00:00, 46.08it/s]100%|##########| 100/100 [00:02<00:00, 45.81it/s]
+Train Epoch 45
+{
+    "Cosine_Loss": 0.13866370037198067,
+    "L1_Loss": 0.012075203168205918,
+    "L2_Loss": 0.025146153140813112,
+    "Loss": 0.025146153140813112,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.1070666584376886,
+    "Time_Data_Loading": 0.005418046315511068,
+    "Time_Epoch": 0.0364169438680013,
+    "Time_Log_Info": 4.1822592417399086e-05,
+    "Time_Process_Batch": 0.00032202800114949546,
+    "Time_Train_Batch": 0.030463147163391113
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 45 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 38.34it/s]  9%|9         | 9/100 [00:00<00:02, 42.82it/s] 14%|#4        | 14/100 [00:00<00:01, 45.04it/s] 19%|#9        | 19/100 [00:00<00:01, 45.19it/s] 24%|##4       | 24/100 [00:00<00:01, 44.11it/s] 29%|##9       | 29/100 [00:00<00:01, 45.54it/s] 34%|###4      | 34/100 [00:00<00:01, 45.56it/s] 39%|###9      | 39/100 [00:00<00:01, 46.20it/s] 44%|####4     | 44/100 [00:00<00:01, 46.07it/s] 49%|####9     | 49/100 [00:01<00:01, 45.77it/s] 54%|#####4    | 54/100 [00:01<00:01, 45.16it/s] 59%|#####8    | 59/100 [00:01<00:00, 44.96it/s] 64%|######4   | 64/100 [00:01<00:00, 45.47it/s] 69%|######9   | 69/100 [00:01<00:00, 45.56it/s] 74%|#######4  | 74/100 [00:01<00:00, 44.89it/s] 79%|#######9  | 79/100 [00:01<00:00, 46.04it/s] 84%|########4 | 84/100 [00:01<00:00, 46.14it/s] 89%|########9 | 89/100 [00:01<00:00, 46.46it/s] 94%|#########3| 94/100 [00:02<00:00, 46.08it/s] 99%|#########9| 99/100 [00:02<00:00, 44.90it/s]100%|##########| 100/100 [00:02<00:00, 45.15it/s]
+Train Epoch 46
+{
+    "Cosine_Loss": 0.14105590522289277,
+    "L1_Loss": 0.012250499036163091,
+    "L2_Loss": 0.02556590352207422,
+    "Loss": 0.02556590352207422,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.1271166870763227,
+    "Time_Data_Loading": 0.005652681986490885,
+    "Time_Epoch": 0.03695288896560669,
+    "Time_Log_Info": 4.8498312632242836e-05,
+    "Time_Process_Batch": 0.00034960110982259113,
+    "Time_Train_Batch": 0.030726933479309083
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 46 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 42.54it/s] 10%|#         | 10/100 [00:00<00:02, 44.47it/s] 15%|#5        | 15/100 [00:00<00:01, 45.21it/s] 20%|##        | 20/100 [00:00<00:01, 45.15it/s] 25%|##5       | 25/100 [00:00<00:01, 44.88it/s] 30%|###       | 30/100 [00:00<00:01, 46.15it/s] 35%|###5      | 35/100 [00:00<00:01, 45.67it/s] 40%|####      | 40/100 [00:00<00:01, 45.18it/s] 45%|####5     | 45/100 [00:01<00:01, 43.61it/s] 50%|#####     | 50/100 [00:01<00:01, 44.44it/s] 55%|#####5    | 55/100 [00:01<00:00, 45.36it/s] 60%|######    | 60/100 [00:01<00:00, 46.55it/s] 65%|######5   | 65/100 [00:01<00:00, 46.80it/s] 70%|#######   | 70/100 [00:01<00:00, 46.22it/s] 75%|#######5  | 75/100 [00:01<00:00, 45.59it/s] 80%|########  | 80/100 [00:01<00:00, 45.91it/s] 85%|########5 | 85/100 [00:01<00:00, 46.75it/s] 90%|######### | 90/100 [00:01<00:00, 46.79it/s] 95%|#########5| 95/100 [00:02<00:00, 45.60it/s]100%|##########| 100/100 [00:02<00:00, 46.04it/s]100%|##########| 100/100 [00:02<00:00, 45.62it/s]
+Train Epoch 47
+{
+    "Cosine_Loss": 0.13924567513167857,
+    "L1_Loss": 0.011991653763689101,
+    "L2_Loss": 0.024987127026543023,
+    "Loss": 0.024987127026543023,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.1040995951473451,
+    "Time_Data_Loading": 0.005445595582326253,
+    "Time_Epoch": 0.03669026295344035,
+    "Time_Log_Info": 4.163185755411784e-05,
+    "Time_Process_Batch": 0.00034119288126627603,
+    "Time_Train_Batch": 0.030529562632242838
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 47 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 35.56it/s]  9%|9         | 9/100 [00:00<00:02, 40.97it/s] 14%|#4        | 14/100 [00:00<00:01, 44.32it/s] 19%|#9        | 19/100 [00:00<00:01, 43.27it/s] 24%|##4       | 24/100 [00:00<00:01, 44.66it/s] 29%|##9       | 29/100 [00:00<00:01, 44.48it/s] 34%|###4      | 34/100 [00:00<00:01, 44.12it/s] 39%|###9      | 39/100 [00:00<00:01, 44.08it/s] 44%|####4     | 44/100 [00:01<00:01, 43.28it/s] 49%|####9     | 49/100 [00:01<00:01, 43.98it/s] 54%|#####4    | 54/100 [00:01<00:01, 43.32it/s] 59%|#####8    | 59/100 [00:01<00:00, 44.73it/s] 64%|######4   | 64/100 [00:01<00:00, 45.92it/s] 69%|######9   | 69/100 [00:01<00:00, 45.61it/s] 74%|#######4  | 74/100 [00:01<00:00, 44.31it/s] 79%|#######9  | 79/100 [00:01<00:00, 44.81it/s] 84%|########4 | 84/100 [00:01<00:00, 45.92it/s] 89%|########9 | 89/100 [00:01<00:00, 46.25it/s] 94%|#########3| 94/100 [00:02<00:00, 46.01it/s] 99%|#########9| 99/100 [00:02<00:00, 46.10it/s]100%|##########| 100/100 [00:02<00:00, 44.62it/s]
+Train Epoch 48
+{
+    "Cosine_Loss": 0.13963234733790159,
+    "L1_Loss": 0.011990684675984084,
+    "L2_Loss": 0.024988983869552613,
+    "Loss": 0.024988983869552613,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.10100620420465929,
+    "Time_Data_Loading": 0.005770639578501383,
+    "Time_Epoch": 0.03741534550984701,
+    "Time_Log_Info": 4.0308634440104166e-05,
+    "Time_Process_Batch": 0.0003387292226155599,
+    "Time_Train_Batch": 0.031067506472269694
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 48 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  5%|5         | 5/100 [00:00<00:02, 40.51it/s] 10%|#         | 10/100 [00:00<00:02, 43.46it/s] 15%|#5        | 15/100 [00:00<00:01, 44.60it/s] 20%|##        | 20/100 [00:00<00:01, 44.87it/s] 25%|##5       | 25/100 [00:00<00:01, 46.14it/s] 30%|###       | 30/100 [00:00<00:01, 45.95it/s] 35%|###5      | 35/100 [00:00<00:01, 46.29it/s] 40%|####      | 40/100 [00:00<00:01, 46.33it/s] 45%|####5     | 45/100 [00:00<00:01, 45.03it/s] 50%|#####     | 50/100 [00:01<00:01, 44.68it/s] 55%|#####5    | 55/100 [00:01<00:00, 45.18it/s] 60%|######    | 60/100 [00:01<00:00, 45.90it/s] 65%|######5   | 65/100 [00:01<00:00, 45.73it/s] 70%|#######   | 70/100 [00:01<00:00, 40.25it/s] 75%|#######5  | 75/100 [00:01<00:00, 42.38it/s] 80%|########  | 80/100 [00:01<00:00, 43.22it/s] 85%|########5 | 85/100 [00:01<00:00, 43.31it/s] 90%|######### | 90/100 [00:02<00:00, 43.04it/s] 95%|#########5| 95/100 [00:02<00:00, 43.48it/s]100%|##########| 100/100 [00:02<00:00, 44.19it/s]100%|##########| 100/100 [00:02<00:00, 44.25it/s]
+Train Epoch 49
+{
+    "Cosine_Loss": 0.1401986849308014,
+    "L1_Loss": 0.011952031012624502,
+    "L2_Loss": 0.024906195290386676,
+    "Loss": 0.024906195290386676,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.10133884316712283,
+    "Time_Data_Loading": 0.005661674340565999,
+    "Time_Epoch": 0.03770942687988281,
+    "Time_Log_Info": 4.5982996622721356e-05,
+    "Time_Process_Batch": 0.0003687699635823568,
+    "Time_Train_Batch": 0.03145052591959636
+}
+
+saving latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth...
+
+save checkpoint to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last.pth
+
+saved backup of latest model at /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/last_bak.pth
+
+
+Epoch 49 Memory Usage: 2131 MB
+
+  0%|          | 0/100 [00:00<?, ?it/s]  4%|4         | 4/100 [00:00<00:02, 38.96it/s]  9%|9         | 9/100 [00:00<00:02, 41.70it/s] 14%|#4        | 14/100 [00:00<00:01, 43.21it/s] 19%|#9        | 19/100 [00:00<00:01, 44.71it/s] 24%|##4       | 24/100 [00:00<00:01, 44.46it/s] 29%|##9       | 29/100 [00:00<00:01, 45.27it/s] 34%|###4      | 34/100 [00:00<00:01, 45.00it/s] 39%|###9      | 39/100 [00:00<00:01, 44.74it/s] 44%|####4     | 44/100 [00:00<00:01, 44.08it/s] 49%|####9     | 49/100 [00:01<00:01, 44.48it/s] 54%|#####4    | 54/100 [00:01<00:01, 44.38it/s] 59%|#####8    | 59/100 [00:01<00:00, 44.82it/s] 64%|######4   | 64/100 [00:01<00:00, 45.07it/s] 69%|######9   | 69/100 [00:01<00:00, 46.22it/s] 74%|#######4  | 74/100 [00:01<00:00, 46.40it/s] 79%|#######9  | 79/100 [00:01<00:00, 45.97it/s] 84%|########4 | 84/100 [00:01<00:00, 45.72it/s] 89%|########9 | 89/100 [00:01<00:00, 45.44it/s] 94%|#########3| 94/100 [00:02<00:00, 45.56it/s] 99%|#########9| 99/100 [00:02<00:00, 44.06it/s]100%|##########| 100/100 [00:02<00:00, 44.73it/s]
+Train Epoch 50
+{
+    "Cosine_Loss": 0.14750603064894677,
+    "L1_Loss": 0.012197687374427914,
+    "L2_Loss": 0.02541624542325735,
+    "Loss": 0.02541624542325735,
+    "Optimizer/policy0_lr": 0.0001,
+    "Policy_Grad_Norms": 0.15528115269597037,
+    "Time_Data_Loading": 0.005564045906066894,
+    "Time_Epoch": 0.037375775973002116,
+    "Time_Log_Info": 3.9589405059814456e-05,
+    "Time_Process_Batch": 0.00035564104715983075,
+    "Time_Train_Batch": 0.03117291529973348
+}
+video writes to /home/maria/robomimic/robomimic/../bc_trained_models/test/20260607231701/videos/low_dim_v15_epoch_50.mp4
+rollout: env=Lift, horizon=400, use_goals=False, num_episodes=50
+  0%|          | 0/50 [00:00<?, ?it/s]ObservationKeyToModalityDict: robot0_joint_pos not found, adding robot0_joint_pos to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: robot0_joint_pos_cos not found, adding robot0_joint_pos_cos to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: robot0_joint_pos_sin not found, adding robot0_joint_pos_sin to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: robot0_joint_vel not found, adding robot0_joint_vel to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: robot0_joint_acc not found, adding robot0_joint_acc to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: robot0_eef_quat_site not found, adding robot0_eef_quat_site to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: robot0_gripper_qvel not found, adding robot0_gripper_qvel to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: lang_emb not found, adding lang_emb to mapping with assumed low_dim modality!
+  0%|          | 0/50 [00:25<?, ?it/s]
+run failed with error:
+Default framebuffer is not complete, error 0x0
+
+Traceback (most recent call last):
+  File "/home/maria/robomimic/robomimic/scripts/train.py", line 511, in main
+    train(config, device=device, resume=args.resume)
+  File "/home/maria/robomimic/robomimic/scripts/train.py", line 375, in train
+    all_rollout_logs, video_paths = TrainUtils.rollout_with_stats(
+  File "/home/maria/robomimic/robomimic/utils/train_utils.py", line 482, in rollout_with_stats
+    rollout_info = run_rollout(
+  File "/home/maria/robomimic/robomimic/utils/train_utils.py", line 357, in run_rollout
+    frame = env.render(mode="rgb_array", height=512, width=512)
+  File "/home/maria/robomimic/robomimic/envs/env_robosuite.py", line 233, in render
+    im = self.env.sim.render(height=height, width=width, camera_name=camera_name)
+  File "/home/maria/.local/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 1140, in render
+    self._render_context_offscreen.render(
+  File "/home/maria/.local/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 139, in render
+    self.update_offscreen_size(new_width, new_height)
+  File "/home/maria/.local/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 127, in update_offscreen_size
+    self._set_mujoco_context_and_buffers()
+  File "/home/maria/.local/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 118, in _set_mujoco_context_and_buffers
+    self.con = mujoco.MjrContext(self.model._model, mujoco.mjtFontScale.mjFONTSCALE_150)
+mujoco.FatalError: Default framebuffer is not complete, error 0x0
+
+Exception ignored in: <function MjRenderContext.__del__ at 0x797a4bacf400>
+Traceback (most recent call last):
+  File "/home/maria/.local/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 200, in __del__
+    self.con.free()
+AttributeError: 'MjRenderContextOffscreen' object has no attribute 'con'
